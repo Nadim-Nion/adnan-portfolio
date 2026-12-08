@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+  }
+  body {
+    @apply bg-paper text-ink antialiased;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 3px solid #348a71;
+    outline-offset: 4px;
+  }
+  ::selection {
+    background: #c9eedb;
+    color: #132c32;
+  }
+}
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1280px] px-5 xs:px-7 sm:px-10 lg:px-14 xl:px-16;
+  }
+  .section {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[.19em] text-pine;
+  }
+  .section-title {
+    @apply font-display text-[2rem] leading-[1.13] tracking-tight sm:text-4xl lg:text-5xl font-normal;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold transition-colors;
+  }
+  .panel {
+    @apply rounded-xl border border-ink/10 bg-white p-5 sm:p-7;
+  }
+  .tag {
+    @apply inline-flex rounded-full bg-paper px-3 py-1.5 text-xs font-medium text-ink;
+  }
+}
+.hero-pattern {
+  background-image:
+    linear-gradient(135deg, rgba(201, 238, 219, 0.045) 1px, transparent 1px),
+    linear-gradient(45deg, rgba(201, 238, 219, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

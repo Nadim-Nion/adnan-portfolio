@@ -1,0 +1,1 @@
+module.exports = {content:['./index.html','./src/**/*.{ts,tsx}'],theme:{extend:{screens:{xs:'480px'},colors:{ink:'#132c32',pine:'#19564d',mint:'#c9eedb',paper:'#f5f5ef',muted:'#52676a'},fontFamily:{sans:['Inter','system-ui','sans-serif'],display:['Georgia','serif']}}},plugins:[]};

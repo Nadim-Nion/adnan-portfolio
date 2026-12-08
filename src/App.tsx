@@ -1,0 +1,864 @@
+import type { ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
+import {
+  education,
+  experience,
+  gallery,
+  projects,
+  research,
+  skills,
+} from "./data";
+const base = import.meta.env.BASE_URL;
+const photo = (name: string) => `${base}images/${name}.webp`;
+const cv = `${base}adnan-khan-cv.pdf`;
+const email = "adnan.khan722@gmail.com";
+const links = [
+  ["About", "about"],
+  ["Research", "research"],
+  ["Projects", "projects"],
+  ["Experience", "experience"],
+  ["Education", "education"],
+  ["Gallery", "gallery"],
+];
+function Icon({
+  name,
+  className = "w-5 h-5",
+}: {
+  name: string;
+  className?: string;
+}) {
+  const paths: Record<string, ReactNode> = {
+    arrow: (
+      <>
+        <path d="M5 12h14m-6-6 6 6-6 6" />
+      </>
+    ),
+    external: (
+      <>
+        <path d="M13 5h6v6m0-6L9 15" />
+        <path d="M19 13v6H5V5h6" />
+      </>
+    ),
+    download: (
+      <>
+        <path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" />
+      </>
+    ),
+    menu: <path d="M4 6h16M4 12h16M4 18h16" />,
+    close: <path d="m6 6 12 12M18 6 6 18" />,
+    shield: <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" />,
+    activity: <path d="M3 12h4l3-7 4 14 3-7h4" />,
+    layers: (
+      <>
+        <path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5" />
+      </>
+    ),
+    recycle: (
+      <>
+        <path d="m8 6 3-4 3 4m-3-4v7M20 11l2 5-5 1m5-1-6-4M8 21H3l1-5m-1 5 5-6" />
+      </>
+    ),
+    flask: (
+      <>
+        <path d="M9 3h6m-5 0v7L4 19a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7 15h10" />
+      </>
+    ),
+    pin: (
+      <>
+        <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </>
+    ),
+    mail: (
+      <>
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="m3 7 9 6 9-6" />
+      </>
+    ),
+    book: (
+      <>
+        <path d="M12 5v16M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3Z" />
+      </>
+    ),
+    left: <path d="m15 6-6 6 6 6" />,
+    right: <path d="m9 6 6 6-6 6" />,
+    up: <path d="M12 19V5m-6 6 6-6 6 6" />,
+    expand: <path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6" />,
+  };
+  return (
+    <svg
+      className={`${className} shrink-0`}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {paths[name] || paths.arrow}
+    </svg>
+  );
+}
+function Heading({
+  num,
+  label,
+  title,
+  description,
+}: {
+  num: string;
+  label: string;
+  title: string;
+  description?: string;
+}) {
+  return (
+    <div className="mb-9 sm:mb-12 max-w-3xl">
+      <div className="eyebrow mb-3 flex items-center gap-3">
+        <span className="font-mono text-pine/70">{num}</span>
+        <span className="h-px w-7 bg-pine/40" />
+        {label}
+      </div>
+      <h2 className="section-title">{title}</h2>
+      {description && (
+        <p className="mt-4 max-w-2xl leading-relaxed text-muted">
+          {description}
+        </p>
+      )}
+    </div>
+  );
+}
+function Header() {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+      },
+      { rootMargin: "-18% 0px -65% 0px" },
+    );
+    links.forEach(([, id]) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    const fn = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", fn);
+    return () => window.removeEventListener("keydown", fn);
+  }, []);
+  return (
+    <header className="sticky top-0 z-40 border-b border-ink/10 bg-paper/95 backdrop-blur">
+      <div className="shell flex min-h-[72px] items-center justify-between gap-4">
+        <a
+          href="#home"
+          onClick={() => setOpen(false)}
+          className="flex shrink-0 items-center gap-3"
+          aria-label="Adnan Khan home"
+        >
+          <span className="grid h-10 w-10 place-items-center rounded bg-ink font-display text-lg text-mint">
+            AK
+          </span>
+          <span className="hidden xs:block text-sm font-bold tracking-tight">
+            Adnan Khan
+            <span className="block text-[10px] font-normal uppercase tracking-widest text-muted">
+              Textile engineer
+            </span>
+          </span>
+        </a>
+        <nav
+          aria-label="Main navigation"
+          className="hidden lg:flex items-center gap-4 xl:gap-7"
+        >
+          {links.map(([label, id]) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={active === id ? "location" : undefined}
+              className={`text-sm font-medium hover:text-pine ${active === id ? "text-pine underline underline-offset-8" : "text-muted"}`}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <a
+          href="#contact"
+          className="btn hidden lg:inline-flex bg-ink text-white hover:bg-pine !min-h-10 !py-2"
+        >
+          Get in touch <Icon name="arrow" className="w-4 h-4" />
+        </a>
+        <button
+          type="button"
+          className="grid h-11 w-11 place-items-center rounded-md border border-ink/15 lg:hidden"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          aria-label={open ? "Close navigation" : "Open navigation"}
+        >
+          <Icon name={open ? "close" : "menu"} />
+        </button>
+      </div>
+      {open && (
+        <nav
+          id="mobile-nav"
+          aria-label="Mobile navigation"
+          className="shell grid gap-1 border-t border-ink/10 py-4 lg:hidden"
+        >
+          {[...links, ["Contact", "contact"]].map(([label, id]) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              onClick={() => setOpen(false)}
+              className="rounded px-3 py-3 font-medium hover:bg-mint"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+      )}
+    </header>
+  );
+}
+function App() {
+  const [filter, setFilter] = useState("All");
+  const [selected, setSelected] = useState<number | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const lastTrigger = useRef<HTMLButtonElement | null>(null);
+  useEffect(() => {
+    const el = dialog.current;
+    if (selected !== null && !el?.open) el?.showModal();
+    if (selected === null && el?.open) el.close();
+  }, [selected]);
+  useEffect(() => {
+    if (selected === null) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [selected]);
+  const close = () => {
+    setSelected(null);
+    lastTrigger.current?.focus();
+  };
+  const shift = (d: number) =>
+    setSelected((i) =>
+      i === null ? null : (i + d + gallery.length) % gallery.length,
+    );
+  return (
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-white focus:p-4"
+      >
+        Skip to content
+      </a>
+      <Header />
+      <main id="main">
+        <section id="home" className="hero-pattern bg-ink text-white">
+          <div className="shell grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1.2fr_.8fr] lg:py-20 xl:gap-24">
+            <div>
+              <div className="mb-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-[.17em] text-mint">
+                <span className="h-2 w-2 rounded-full bg-mint" /> Engineering ·
+                Industry · Research
+              </div>
+              <p className="mb-3 text-lg font-medium text-mint sm:text-xl">
+                Hello, I’m Adnan Khan.
+              </p>
+              <h1 className="font-display text-[2.65rem] leading-[1.06] tracking-tight xs:text-5xl sm:text-6xl xl:text-[4.5rem]">
+                Engineering textiles.
+                <br />
+                <span className="text-mint">Advancing performance.</span>
+              </h1>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
+                Textile engineer specializing in fabric development, wet
+                processing and textile performance — connecting industrial
+                expertise with research in functional and sustainable textiles.
+              </p>
+              <div className="mt-7 flex flex-col gap-3 xs:flex-row xs:flex-wrap">
+                <a
+                  href="#projects"
+                  className="btn bg-mint text-ink hover:bg-white"
+                >
+                  Explore my work <Icon name="arrow" />
+                </a>
+                <a
+                  href={cv}
+                  download
+                  className="btn border border-white/35 text-white hover:bg-white/10"
+                >
+                  <Icon name="download" /> Download CV
+                </a>
+              </div>
+              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-white/70">
+                <span className="flex items-center gap-2">
+                  <Icon name="pin" className="h-4 w-4" /> Dhaka, Bangladesh
+                </span>
+                <a
+                  href="https://www.linkedin.com/in/adnan-khan92"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-white"
+                >
+                  LinkedIn ↗
+                </a>
+                <a
+                  href="https://orcid.org/0009-0008-1783-8850"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-white"
+                >
+                  ORCID ↗
+                </a>
+              </div>
+            </div>
+            <div className="relative mx-auto w-full max-w-[390px] lg:mx-0 lg:justify-self-end">
+              <div className="absolute -inset-3 rounded-2xl border border-mint/20" />
+              <div className="relative overflow-hidden rounded-xl bg-[#a9a6ad]">
+                <img
+                  src={photo("portrait")}
+                  alt="Professional portrait of Adnan Khan"
+                  width="557"
+                  height="836"
+                  fetchPriority="high"
+                  className="aspect-[4/4.7] w-full object-cover object-[center_30%]"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/95 to-transparent px-5 pb-5 pt-16">
+                  <p className="font-display text-2xl">Adnan Khan</p>
+                  <p className="mt-1 text-sm text-mint">
+                    Textile Engineer · Technical Lead
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="border-t border-white/15">
+            <div className="shell grid grid-cols-2 gap-y-6 py-7 sm:grid-cols-4 sm:py-8">
+              {[
+                ["8+", "Years of industry experience"],
+                ["6", "Industry roles"],
+                ["MSc", "Textile Trade & Technology"],
+                ["5", "Selected technical projects"],
+              ].map(([value, label]) => (
+                <div
+                  key={label}
+                  className="border-l border-white/20 pl-4 sm:pl-6"
+                >
+                  <p className="font-display text-3xl text-mint sm:text-4xl">
+                    {value}
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-white/70 sm:text-sm">
+                    {label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section id="about" className="section">
+          <div className="shell grid gap-9 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-16">
+            <div className="relative">
+              <img
+                src={photo("hamid-rd-review")}
+                alt="Textile samples being reviewed by colleagues"
+                width="1029"
+                height="860"
+                loading="lazy"
+                className="aspect-[5/4] w-full rounded-xl object-cover"
+              />
+              <div className="absolute bottom-3 left-3 rounded-md bg-white px-4 py-3 shadow-sm">
+                <p className="text-xs font-semibold uppercase tracking-widest text-pine">
+                  Industry to research
+                </p>
+                <p className="mt-1 text-sm font-medium">
+                  Material design & processing
+                </p>
+              </div>
+            </div>
+            <div>
+              <Heading
+                num="01"
+                label="About me"
+                title="Where textile science meets real-world engineering."
+              />
+              <div className="space-y-4 leading-relaxed text-muted">
+                <p>
+                  I am a textile engineer with over eight years of experience in
+                  fabric development, wet processing and solving
+                  processing-related quality problems. I work with R&D,
+                  laboratory and production teams to meet performance targets
+                  through practical solutions in fabric composition and chemical
+                  treatment.
+                </p>
+                <p>
+                  My academic work has explored textile finishing, functional
+                  fabric properties and textile recycling. I aim to investigate
+                  how material design and processing influence textile
+                  functionality, safety and performance over time.
+                </p>
+              </div>
+              <div className="mt-6 flex flex-wrap gap-2">
+                <span className="tag !bg-mint">Fabric development</span>
+                <span className="tag !bg-mint">Wet processing</span>
+                <span className="tag !bg-mint">Textile performance</span>
+              </div>
+              <p className="mt-6 border-l-2 border-pine/40 pl-4 text-sm text-muted">
+                Member, Institution of Engineers, Bangladesh (IEB)
+              </p>
+            </div>
+          </div>
+        </section>
+        <section id="research" className="section bg-white">
+          <div className="shell">
+            <Heading
+              num="02"
+              label="Research interests"
+              title="Exploring the next generation of textiles."
+              description="Five research directions at the intersection of material functionality, processing, durability and sustainability."
+            />
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {research.map((r, i) => (
+                <article
+                  key={r.title}
+                  className="panel !bg-paper transition-colors hover:border-pine/50"
+                >
+                  <div className="mb-6 flex items-center justify-between">
+                    <span className="grid h-11 w-11 place-items-center rounded-md bg-mint text-pine">
+                      <Icon name={r.icon} />
+                    </span>
+                    <span className="font-mono text-xs text-muted">
+                      0{i + 1}
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-semibold">{r.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">
+                    {r.text}
+                  </p>
+                </article>
+              ))}
+              <article className="rounded-xl bg-pine p-6 text-white sm:p-7">
+                <Icon name="book" className="h-8 w-8 text-mint" />
+                <h3 className="mt-5 font-display text-2xl">
+                  Research collaboration
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-white/80">
+                  Interested in protective textiles, functional materials and
+                  textile performance research.
+                </p>
+                <a
+                  href="#contact"
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-mint hover:underline"
+                >
+                  Start a conversation <Icon name="arrow" />
+                </a>
+              </article>
+            </div>
+            <div className="mt-10 rounded-xl border border-ink/10 bg-paper p-5 sm:p-8">
+              <div className="flex flex-wrap items-center gap-3">
+                <p className="eyebrow">Publication record · 2026</p>
+                <span className="rounded-full bg-[#f4e5b8] px-3 py-1 text-xs font-semibold text-[#654a10]">
+                  Manuscript submitted
+                </span>
+              </div>
+              <h3 className="mt-4 max-w-4xl font-display text-xl sm:text-3xl">
+                Silk fibroin–nanomaterial hybrid systems for sustainable smart
+                textile sensors: From traditional sericulture to wearable
+                electronics.
+              </h3>
+              <p className="mt-4 text-sm leading-relaxed text-muted">
+                Ovi, F. I., Hasan, M. B., <strong>Khan, A.</strong>, Mahbub, M.
+                M., & Mazumdar, A. K. M. A. R. (2026). In M. Shahid (Ed.),{" "}
+                <em>Sustainable Animal-Based Textile Fibers</em> (Chapter 17).
+                Springer Nature Singapore.
+              </p>
+              <p className="mt-3 text-xs text-muted">
+                Book chapter manuscript submitted for publication; acceptance
+                and publication are not claimed.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section id="projects" className="section">
+          <div className="shell">
+            <Heading
+              num="03"
+              label="Selected projects"
+              title="Practical problems. Measurable outcomes."
+              description="Industrial comparative studies and academic projects spanning denim washing, dyeing, pigment printing, recycling and functional textiles."
+            />
+            <div
+              className="mb-7 flex flex-wrap gap-2"
+              aria-label="Filter projects"
+            >
+              {["All", "Industrial", "Academic"].map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  onClick={() => setFilter(f)}
+                  aria-pressed={filter === f}
+                  className={`rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors ${filter === f ? "border-ink bg-ink text-white" : "border-ink/15 bg-white hover:bg-mint"}`}
+                >
+                  {f}{" "}
+                  <span className="ml-1 opacity-70">
+                    {f === "All"
+                      ? projects.length
+                      : projects.filter((p) => p.type === f).length}
+                  </span>
+                </button>
+              ))}
+            </div>
+            <div className="grid gap-4 lg:grid-cols-2">
+              {projects
+                .filter((p) => filter === "All" || p.type === filter)
+                .map((p) => (
+                  <article key={p.title} className="panel flex flex-col">
+                    <div className="mb-4 flex flex-wrap items-center gap-2">
+                      <span className="tag !bg-mint">{p.type}</span>
+                      <span className="text-xs font-medium text-muted">
+                        {p.scope}
+                      </span>
+                    </div>
+                    <h3 className="font-display text-2xl leading-tight">
+                      {p.title}
+                    </h3>
+                    <p className="mt-2 text-sm font-semibold text-pine">
+                      {p.place}
+                    </p>
+                    <p className="mt-4 flex-1 text-sm leading-relaxed text-muted">
+                      {p.description}
+                    </p>
+                    {p.metrics.length > 0 && (
+                      <div className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-ink/10 bg-ink/10 xs:grid-cols-2">
+                        {p.metrics.map(([value, label]) => (
+                          <div key={label} className="bg-paper p-4">
+                            <p className="font-display text-xl font-medium text-pine sm:text-2xl">
+                              {value}
+                            </p>
+                            <p className="mt-1 text-xs leading-relaxed text-muted">
+                              {label}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </article>
+                ))}
+            </div>
+            <p className="mt-5 text-xs leading-relaxed text-muted">
+              Industrial results are reported in the supplied CV and are
+              specific to the orders and conditions studied.
+            </p>
+          </div>
+        </section>
+        <section id="experience" className="section bg-white">
+          <div className="shell">
+            <Heading
+              num="04"
+              label="Professional experience"
+              title="A career built on technical excellence."
+              description="Progression from denim process development to technical and product development leadership in Bangladesh’s textile industry."
+            />
+            <div className="grid gap-10 lg:grid-cols-[1.45fr_.65fr]">
+              <div className="relative ml-2 border-l border-pine/25 pl-6 sm:pl-9">
+                {experience.map((e) => (
+                  <article key={e.company} className="relative pb-9 last:pb-0">
+                    <span
+                      className={`absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-white ring-1 ring-pine/50 sm:-left-[43px] ${e.current ? "bg-pine" : "bg-mint"}`}
+                    />
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-pine">
+                        {e.date}
+                      </p>
+                      {e.current && (
+                        <span className="tag !bg-mint">Current</span>
+                      )}
+                    </div>
+                    <h3 className="mt-2 text-lg font-bold sm:text-xl">
+                      {e.role}
+                    </h3>
+                    <p className="mt-1 text-sm font-semibold text-pine">
+                      {e.company}
+                    </p>
+                    <ul className="mt-3 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-muted">
+                      {e.details.map((d) => (
+                        <li key={d}>{d}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+              <aside className="self-start rounded-xl bg-paper p-5 sm:p-6">
+                <img
+                  src={photo("hamid-rd-showroom")}
+                  alt="Fabric development team examining samples in a showroom"
+                  loading="lazy"
+                  className="aspect-[5/4] w-full rounded-lg object-cover"
+                />
+                <h3 className="mt-5 font-display text-2xl">Buyer exposure</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  Core buyers referenced in the CV include:
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {[
+                    "KIABI",
+                    "Levi’s",
+                    "ZARA",
+                    "Inditex",
+                    "Next",
+                    "Best Seller",
+                    "Lidl",
+                  ].map((b) => (
+                    <span key={b} className="tag !bg-white">
+                      {b}
+                    </span>
+                  ))}
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+        <section id="education" className="section">
+          <div className="shell">
+            <Heading
+              num="05"
+              label="Education & expertise"
+              title="Academic foundations. Technical depth."
+            />
+            <div className="grid gap-4 md:grid-cols-2">
+              {education.map((e) => (
+                <article key={e.degree} className="panel">
+                  <p className="eyebrow">{e.date}</p>
+                  <h3 className="mt-4 font-display text-2xl">{e.degree}</h3>
+                  <p className="mt-3 font-semibold text-pine">{e.university}</p>
+                  <p className="mt-1 text-sm text-muted">{e.location}</p>
+                  <div className="my-5 h-px bg-ink/10" />
+                  <p className="text-sm font-semibold">{e.grade}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">
+                    {e.work}
+                  </p>
+                  <p className="mt-3 text-sm text-muted">
+                    Supervisor: {e.supervisor}
+                  </p>
+                  {e.award && (
+                    <p className="mt-3 text-sm font-semibold text-pine">
+                      {e.award}
+                    </p>
+                  )}
+                </article>
+              ))}
+            </div>
+            <h3 className="mb-5 mt-12 font-display text-2xl sm:text-3xl">
+              Technical & analytical skills
+            </h3>
+            <div className="grid gap-4 lg:grid-cols-3">
+              {skills.map((s) => (
+                <article key={s.title} className="panel">
+                  <h4 className="mb-4 font-bold">{s.title}</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {s.items.map((i) => (
+                      <span key={i} className="tag">
+                        {i}
+                      </span>
+                    ))}
+                  </div>
+                  {s.title === "Languages" && (
+                    <p className="mt-4 text-xs leading-relaxed text-muted">
+                      PTE: Speaking 85 · Listening 75 · Reading 68 · Writing 64
+                    </p>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section id="gallery" className="section bg-white">
+          <div className="shell">
+            <Heading
+              num="06"
+              label="Photo gallery"
+              title="Moments from the journey."
+              description="A collection of photographs from professional engagements, collaborative work and experiences in Germany."
+            />
+            <div className="grid gap-4 xs:grid-cols-2 lg:grid-cols-3">
+              {gallery.map((g, i) => (
+                <button
+                  key={g.file}
+                  type="button"
+                  onClick={(e) => {
+                    lastTrigger.current = e.currentTarget;
+                    setSelected(i);
+                  }}
+                  className="group relative overflow-hidden rounded-xl bg-ink text-left"
+                  aria-label={`View photograph: ${g.title}`}
+                >
+                  <img
+                    src={photo(g.file)}
+                    alt={g.title}
+                    loading="lazy"
+                    style={{ objectPosition: g.position }}
+                    className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-4 pb-4 pt-12 text-white">
+                    <p className="font-semibold">{g.title}</p>
+                    <p className="mt-1 text-xs text-white/80">{g.caption}</p>
+                  </div>
+                  <span className="absolute right-3 top-3 rounded-md bg-black/40 p-2 text-white">
+                    <Icon name="expand" className="h-4 w-4" />
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section
+          id="contact"
+          className="hero-pattern section bg-ink text-white"
+        >
+          <div className="shell grid gap-9 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
+            <div>
+              <p className="mb-4 text-xs font-bold uppercase tracking-[.2em] text-mint">
+                07 / Contact
+              </p>
+              <h2 className="section-title text-white">
+                Let’s connect and
+                <br className="hidden sm:block" /> develop something meaningful.
+              </h2>
+              <p className="mt-5 max-w-lg leading-relaxed text-white/75">
+                For textile engineering, technical collaboration, product
+                development or research discussions, feel free to reach out.
+              </p>
+              <a
+                href={`mailto:${email}`}
+                className="btn mt-7 bg-mint text-ink hover:bg-white"
+              >
+                <Icon name="mail" /> Send an email <Icon name="arrow" />
+              </a>
+            </div>
+            <div className="divide-y divide-white/15 rounded-xl border border-white/20 bg-white/5 px-5 sm:px-7">
+              {[
+                ["Email", email, `mailto:${email}`],
+                [
+                  "LinkedIn",
+                  "linkedin.com/in/adnan-khan92",
+                  "https://www.linkedin.com/in/adnan-khan92",
+                ],
+                [
+                  "ORCID",
+                  "0009-0008-1783-8850",
+                  "https://orcid.org/0009-0008-1783-8850",
+                ],
+              ].map(([label, value, url]) => (
+                <a
+                  key={label}
+                  href={url}
+                  target={label === "Email" ? undefined : "_blank"}
+                  rel={label === "Email" ? undefined : "noreferrer"}
+                  className="flex items-center justify-between gap-3 py-5 hover:text-mint"
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs uppercase tracking-widest text-mint">
+                      {label}
+                    </p>
+                    <p className="mt-2 break-words text-sm sm:text-base">
+                      {value}
+                    </p>
+                  </div>
+                  <Icon name="external" />
+                </a>
+              ))}
+              <div className="py-5">
+                <p className="text-xs uppercase tracking-widest text-mint">
+                  Location
+                </p>
+                <p className="mt-2 text-sm sm:text-base">Dhaka, Bangladesh</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer className="bg-ink text-white/65">
+        <div className="shell flex flex-wrap items-center justify-between gap-4 border-t border-white/15 py-6 text-xs">
+          <p>© {new Date().getFullYear()} Adnan Khan. All rights reserved.</p>
+          <a
+            href="#home"
+            className="inline-flex items-center gap-2 hover:text-mint"
+          >
+            Back to top <Icon name="up" className="h-4 w-4" />
+          </a>
+        </div>
+      </footer>
+      <dialog
+        ref={dialog}
+        aria-label="Photo viewer"
+        onCancel={(e) => {
+          e.preventDefault();
+          close();
+        }}
+        onClose={() => {
+          setSelected(null);
+          lastTrigger.current?.focus();
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") shift(-1);
+          if (e.key === "ArrowRight") shift(1);
+        }}
+        onClick={(e) => {
+          if (e.target === dialog.current) close();
+        }}
+        className="m-auto max-h-[94dvh] w-[94vw] max-w-4xl overflow-auto rounded-xl bg-ink p-3 text-white backdrop:bg-black/80 sm:p-5"
+      >
+        {selected !== null && (
+          <div>
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <p className="text-sm text-mint">
+                {selected + 1} / {gallery.length}
+              </p>
+              <button
+                type="button"
+                autoFocus
+                onClick={close}
+                className="rounded p-2 hover:bg-white/10"
+                aria-label="Close photograph"
+              >
+                <Icon name="close" />
+              </button>
+            </div>
+            <img
+              src={photo(gallery[selected].file)}
+              alt={gallery[selected].title}
+              className="max-h-[68dvh] w-full rounded-lg object-contain"
+            />
+            <div className="mt-3 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => shift(-1)}
+                className="rounded p-3 hover:bg-white/10"
+                aria-label="Previous photograph"
+              >
+                <Icon name="left" />
+              </button>
+              <div className="text-center">
+                <p className="font-semibold">{gallery[selected].title}</p>
+                <p className="text-xs text-white/70">
+                  {gallery[selected].caption}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => shift(1)}
+                className="rounded p-3 hover:bg-white/10"
+                aria-label="Next photograph"
+              >
+                <Icon name="right" />
+              </button>
+            </div>
+          </div>
+        )}
+      </dialog>
+    </>
+  );
+}
+export default App;
