@@ -265,7 +265,7 @@ export const gallery = [
   },
   {
     file: "professional-work",
-    title: "Professional workspace",
+    title: "Academic workspace",
     caption: "Germany",
     position: "center 43%",
   },
