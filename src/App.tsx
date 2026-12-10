@@ -258,6 +258,7 @@ function App() {
       </a>
       <Header />
       <main id="main">
+        {/* Home Section */}
         <section id="home" className="hero-pattern bg-ink text-white">
           <div className="shell grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1.2fr_.8fr] lg:py-20 xl:gap-24">
             <div>
@@ -358,6 +359,8 @@ function App() {
             </div>
           </div>
         </section>
+        
+        {/* About Section */}
         <section id="about" className="section">
           <div className="shell grid gap-9 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-16">
             <div className="relative">
@@ -411,6 +414,8 @@ function App() {
             </div>
           </div>
         </section>
+        
+        {/* Research Section */}
         <section id="research" className="section bg-white">
           <div className="shell">
             <Heading
@@ -481,6 +486,8 @@ function App() {
             </div>
           </div>
         </section>
+        
+        {/* Projects Section */}
         <section id="projects" className="section">
           <div className="shell">
             <Heading
@@ -553,6 +560,8 @@ function App() {
             </p>
           </div>
         </section>
+
+        {/* Experience Section */}
         <section id="experience" className="section bg-white">
           <div className="shell">
             <Heading
@@ -620,6 +629,8 @@ function App() {
             </div>
           </div>
         </section>
+
+        {/* Education Section */}
         <section id="education" className="section">
           <div className="shell">
             <Heading
@@ -674,6 +685,8 @@ function App() {
             </div>
           </div>
         </section>
+        
+        {/* Gallery Section */}
         <section id="gallery" className="section bg-white">
           <div className="shell">
             <Heading
@@ -713,6 +726,8 @@ function App() {
             </div>
           </div>
         </section>
+
+        {/* Contact Section */}
         <section
           id="contact"
           className="hero-pattern section bg-ink text-white"
