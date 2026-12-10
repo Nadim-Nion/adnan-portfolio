@@ -4,6 +4,7 @@ import {
   education,
   experience,
   gallery,
+  ongoingResearch,
   projects,
   research,
   skills,
@@ -222,6 +223,7 @@ function Header() {
     </header>
   );
 }
+
 function App() {
   const [filter, setFilter] = useState("All");
   const [selected, setSelected] = useState<number | null>(null);
@@ -460,6 +462,83 @@ function App() {
                   Start a conversation <Icon name="arrow" />
                 </a>
               </article>
+            </div>
+            {/* Ongoing Research Subsection */}
+            <div className="mt-12">
+              <div className="mb-6">
+                <p className="eyebrow">Current research activities</p>
+
+                <h3 className="mt-3 font-display text-2xl sm:text-3xl">
+                  Ongoing Research
+                </h3>
+
+                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+                  Current empirical research projects exploring advanced
+                  composite materials and the adoption of smart protective
+                  textiles.
+                </p>
+              </div>
+              {/* Ongoing Research Cards */}
+              <div className="grid gap-4 md:grid-cols-2">
+                {ongoingResearch.map((item) => (
+                  <article
+                    key={item.id}
+                    className="panel !bg-paper flex h-full flex-col
+                   transition-colors hover:border-pine/50"
+                  >
+                    {/* Icon and Research Number */}
+                    <div className="mb-5 flex items-center justify-between">
+                      <span
+                        className="grid h-11 w-11 place-items-center
+                           rounded-md bg-mint text-pine"
+                      >
+                        <Icon name="book" />
+                      </span>
+
+                      <span className="font-mono text-xs text-muted">
+                        {item.id}
+                      </span>
+                    </div>
+
+                    {/* Research Type and Status */}
+                    <div className="mb-4 flex flex-wrap items-center gap-2">
+                      <span
+                        className="rounded-full bg-mint px-3 py-1
+                           text-xs font-semibold text-pine"
+                      >
+                        {item.type}
+                      </span>
+
+                      <span
+                        className="rounded-full bg-[#f4e5b8]
+                           px-3 py-1 text-xs font-semibold
+                           text-[#654a10]"
+                      >
+                        {item.status}
+                      </span>
+                    </div>
+
+                    {/* Research Title */}
+                    <h4
+                      className="text-base font-semibold
+                       leading-relaxed sm:text-lg"
+                    >
+                      {item.title}
+                    </h4>
+
+                    {/* Author Information */}
+                    <div className="mt-auto pt-6">
+                      <div className="border-t border-ink/10 pt-4">
+                        <p className="text-xs text-muted">Authorship</p>
+
+                        <p className="mt-1 text-sm font-semibold text-pine">
+                          {item.role}
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
             {/* Publication Record Subsection */}
             <div className="mt-10 rounded-xl border border-ink/10 bg-paper p-5 sm:p-8">
