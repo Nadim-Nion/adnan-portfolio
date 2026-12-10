@@ -33,6 +33,22 @@ export const projects = [
     scope: "30,000-piece order",
     description:
       "Compared pumice-stone/cellulase and garnet-based activator (KKT)/cellulase washes using AATCC and ASTM methods. Evaluated fastness, tensile and tear strength, elastic recovery and seam strength.",
+
+    images: [
+      {
+        src: "images/columbia/image-1.jpeg",
+        alt: "Denim washing process",
+      },
+      {
+        src: "images/columbia/image-2.jpeg",
+        alt: "Material used in the washing study",
+      },
+      {
+        src: "images/columbia/image-3.jpeg",
+        alt: "Tonello industrial washing machine",
+      },
+    ],
+
     metrics: [
       ["30% → 10%", "Fabric strength loss"],
       ["392 → 433 N", "Warp tensile strength"],
@@ -40,6 +56,7 @@ export const projects = [
       ["~68% lower", "Running cost per garment (125–210 to 40–65 BDT)"],
     ],
   },
+
   {
     type: "Industrial",
     title: "Shade-variation control in cotton-spandex woven fabrics",
@@ -47,6 +64,20 @@ export const projects = [
     scope: "861,891 yd · USD 2.0 M order",
     description:
       "Reviewed cold-pad-batch and Thermosol settings; added a two-layer chloroprene-rubber coating to padder rollers, reduced pad pressure, and introduced an SOP and operator training. Before/after comparison with concurrent controls.",
+    images: [
+      {
+        src: "images/hamid-fabrics/image-1.jpeg",
+        alt: "Denim washing process",
+      },
+      {
+        src: "images/hamid-fabrics/image-2.jpeg",
+        alt: "Material used in the washing study",
+      },
+      {
+        src: "images/hamid-fabrics/image-3.jpeg",
+        alt: "Tonello industrial washing machine",
+      },
+    ],
     metrics: [
       ["1.37% → 0.16%", "Compensation fabric"],
       ["1.5 → 1.0 bar", "Pad pressure"],
@@ -59,6 +90,16 @@ export const projects = [
     scope: "300,000 yd · USD 450,000 order",
     description:
       "Compared acrylic and polyurethane binders with five thickeners (10 recipes) on 100 m of 120 gsm cotton poplin. Assessed fastness, strength and crease recovery. The full order was delivered without bleeding problems.",
+    images: [
+      {
+        src: "images/sim-fabrics/image-1.jpeg",
+        alt: "Denim washing process",
+      },
+      {
+        src: "images/sim-fabrics/image-2.jpeg",
+        alt: "Material used in the washing study",
+      },
+    ],
     metrics: [
       ["3–4 → 4–5", "Wet fastness grade"],
       ["67% lower", "Paste cost vs alginate"],
@@ -235,7 +276,6 @@ export const gallery = [
     position: "center 60%",
   },
 ];
-
 export const ongoingResearch = [
   {
     id: "01",

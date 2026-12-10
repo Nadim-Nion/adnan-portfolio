@@ -9,6 +9,7 @@ import {
   research,
   skills,
 } from "./data";
+import { ProjectGallery } from "./components/ProjectGallery";
 const base = import.meta.env.BASE_URL;
 const photo = (name: string) => `${base}images/${name}.webp`;
 const cv = `${base}adnan-khan-cv.pdf`;
@@ -618,9 +619,18 @@ function App() {
                     <p className="mt-2 text-sm font-semibold text-pine">
                       {p.place}
                     </p>
-                    <p className="mt-4 flex-1 text-sm leading-relaxed text-muted">
+                    <p
+                      className={`mt-4 text-sm leading-relaxed text-muted ${
+                        p.images?.length ? "" : "flex-1"
+                      }`}
+                    >
                       {p.description}
                     </p>
+
+                    {/* Project Image Gallery */}
+                    {p.images && p.images.length > 0 && (
+                      <ProjectGallery images={p.images} />
+                    )}
                     {p.metrics.length > 0 && (
                       <div className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-ink/10 bg-ink/10 xs:grid-cols-2">
                         {p.metrics.map(([value, label]) => (
