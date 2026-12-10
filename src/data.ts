@@ -1,40 +1,256 @@
 export const research = [
- {icon:'shield',title:'Protective textiles',text:'Material development and performance against thermal, chemical and mechanical hazards, including durability after laundering, ageing and use.'},
- {icon:'activity',title:'Smart & sensor-integrated textiles',text:'Functional materials, sensing integration and reliability of textile-based monitoring and alert applications.'},
- {icon:'layers',title:'Cellulosic textile finishing',text:'Effects of chemical and mechanical treatments on strength, dimensional stability and wet performance.'},
- {icon:'recycle',title:'Recycled & regenerated cellulose',text:'Wet processing, material modification and functionalization for advanced textile applications.'},
- {icon:'flask',title:'Testing & performance evaluation',text:'Systematic assessment of physical, mechanical, fastness and durability properties.'},
+  {
+    icon: "shield",
+    title: "Protective textiles",
+    text: "Material development and performance against thermal, chemical and mechanical hazards, including durability after laundering, ageing and use.",
+  },
+  {
+    icon: "activity",
+    title: "Smart & sensor-integrated textiles",
+    text: "Functional materials, sensing integration and reliability of textile-based monitoring and alert applications.",
+  },
+  {
+    icon: "layers",
+    title: "Cellulosic textile finishing",
+    text: "Effects of chemical and mechanical treatments on strength, dimensional stability and wet performance.",
+  },
+  {
+    icon: "recycle",
+    title: "Recycled & regenerated cellulose",
+    text: "Wet processing, material modification and functionalization for advanced textile applications.",
+  },
+  {
+    icon: "flask",
+    title: "Testing & performance evaluation",
+    text: "Systematic assessment of physical, mechanical, fastness and durability properties.",
+  },
 ];
 export const projects = [
- {type:'Industrial',title:'Stone-free, water-free enzyme wash for denim',place:'Columbia Washing Plant Ltd. · M&J Group',scope:'30,000-piece order',description:'Compared pumice-stone/cellulase and garnet-based activator (KKT)/cellulase washes using AATCC and ASTM methods. Evaluated fastness, tensile and tear strength, elastic recovery and seam strength.',metrics:[['30% → 10%','Fabric strength loss'],['392 → 433 N','Warp tensile strength'],['85% → 95%','Elastic recovery'],['~68% lower','Running cost per garment (125–210 to 40–65 BDT)']]},
- {type:'Industrial',title:'Shade-variation control in cotton-spandex woven fabrics',place:'Hamid Fabrics Ltd. · Mahin Group',scope:'861,891 yd · USD 2.0 M order',description:'Reviewed cold-pad-batch and Thermosol settings; added a two-layer chloroprene-rubber coating to padder rollers, reduced pad pressure, and introduced an SOP and operator training. Before/after comparison with concurrent controls.',metrics:[['1.37% → 0.16%','Compensation fabric'],['1.5 → 1.0 bar','Pad pressure']]},
- {type:'Industrial',title:'Color-bleed control in pigment printing',place:'SIM Fabrics Ltd. · SIM Group',scope:'300,000 yd · USD 450,000 order',description:'Compared acrylic and polyurethane binders with five thickeners (10 recipes) on 100 m of 120 gsm cotton poplin. Assessed fastness, strength and crease recovery. The full order was delivered without bleeding problems.',metrics:[['3–4 → 4–5','Wet fastness grade'],['67% lower','Paste cost vs alginate']]},
- {type:'Academic',title:'Recycling garments and high-performance textiles',place:'Hochschule Niederrhein',scope:'MSc semester project · 7-author report',description:'Contributed chapters on open- and closed-loop recycling, mechanical and chemical recycling, cotton/polyester separation, lyocell regeneration, Ecoalf and fishing-net recycling (Canadian harbor case). Supervisor: Prof. Dr. Markus Muschkiet.',metrics:[]},
- {type:'Academic',title:'Light-emitting textiles as an alert system in cars',place:'Hochschule Niederrhein',scope:'MSc course project · 8-student concept study',description:'Responsible for conceptual design and rating materials and processes on technology and cost: warp-knitted polyester, optical fibre, laser light source, nano and fire-retardant finishing. Concept study, not laboratory research. Supervisor: Prof. Dr.-Ing. Wilhelm-Alexander Büsgen.',metrics:[]},
+  {
+    type: "Industrial",
+    title: "Stone-free, water-free enzyme wash for denim",
+    place: "Columbia Washing Plant Ltd. · M&J Group",
+    scope: "30,000-piece order",
+    description:
+      "Compared pumice-stone/cellulase and garnet-based activator (KKT)/cellulase washes using AATCC and ASTM methods. Evaluated fastness, tensile and tear strength, elastic recovery and seam strength.",
+    metrics: [
+      ["30% → 10%", "Fabric strength loss"],
+      ["392 → 433 N", "Warp tensile strength"],
+      ["85% → 95%", "Elastic recovery"],
+      ["~68% lower", "Running cost per garment (125–210 to 40–65 BDT)"],
+    ],
+  },
+  {
+    type: "Industrial",
+    title: "Shade-variation control in cotton-spandex woven fabrics",
+    place: "Hamid Fabrics Ltd. · Mahin Group",
+    scope: "861,891 yd · USD 2.0 M order",
+    description:
+      "Reviewed cold-pad-batch and Thermosol settings; added a two-layer chloroprene-rubber coating to padder rollers, reduced pad pressure, and introduced an SOP and operator training. Before/after comparison with concurrent controls.",
+    metrics: [
+      ["1.37% → 0.16%", "Compensation fabric"],
+      ["1.5 → 1.0 bar", "Pad pressure"],
+    ],
+  },
+  {
+    type: "Industrial",
+    title: "Color-bleed control in pigment printing",
+    place: "SIM Fabrics Ltd. · SIM Group",
+    scope: "300,000 yd · USD 450,000 order",
+    description:
+      "Compared acrylic and polyurethane binders with five thickeners (10 recipes) on 100 m of 120 gsm cotton poplin. Assessed fastness, strength and crease recovery. The full order was delivered without bleeding problems.",
+    metrics: [
+      ["3–4 → 4–5", "Wet fastness grade"],
+      ["67% lower", "Paste cost vs alginate"],
+    ],
+  },
+  {
+    type: "Academic",
+    title: "Recycling garments and high-performance textiles",
+    place: "Hochschule Niederrhein",
+    scope: "MSc semester project · 7-author report",
+    description:
+      "Contributed chapters on open- and closed-loop recycling, mechanical and chemical recycling, cotton/polyester separation, lyocell regeneration, Ecoalf and fishing-net recycling (Canadian harbor case). Supervisor: Prof. Dr. Markus Muschkiet.",
+    metrics: [],
+  },
+  {
+    type: "Academic",
+    title: "Light-emitting textiles as an alert system in cars",
+    place: "Hochschule Niederrhein",
+    scope: "MSc course project · 8-student concept study",
+    description:
+      "Responsible for conceptual design and rating materials and processes on technology and cost: warp-knitted polyester, optical fibre, laser light source, nano and fire-retardant finishing. Concept study, not laboratory research. Supervisor: Prof. Dr.-Ing. Wilhelm-Alexander Büsgen.",
+    metrics: [],
+  },
 ];
 export const experience = [
- {company:'Harmonic Textile Mills (Pvt.) Ltd.',role:'Business Development Director, Technical & Product Development Lead',date:'Oct 2025 – Present',current:true,details:['Coordinate buyer technical specifications, quality expectations and sustainability requirements with R&D and manufacturing teams.','Ensure technical and quality compliance of denim processing.']},
- {company:'SIM Fabrics Ltd. · SIM Group',role:'Senior Manager, Fabric Development & Technical Operations Co-ordination',date:'Aug 2024 – Oct 2025',details:['Resolved processing and quality issues and provided after-sales technical support.','Worked with R&D on technical and sustainability solutions.']},
- {company:'Hamid Fabrics Ltd. · Mahin Group',role:'Deputy Manager, Wet Processing & Technical Quality Operations Co-ordination',date:'Mar 2021 – Jan 2024',details:['Led work with R&D, dyeing, finishing and production teams on fabric construction, process parameters, quality performance and sustainability.','Resolved pre- and post-sales technical issues involving fabric quality and processing performance.']},
- {company:'Nice Denim Mills Ltd. · SAAD Group',role:'Assistant Manager, Denim Technical Processing & Co-ordination with R&D',date:'Feb 2020 – Jan 2021',details:['Translated client needs into R&D frameworks and resolved technical production issues.']},
- {company:'Zaber & Zubair Fabrics Ltd. · Noman Group',role:'Jr. Executive, Fabric Process Engineering & Fabric Development',date:'Aug 2015 – Mar 2018',details:['Drove technical strategy and cross-functional ideation from weaving through finishing.','Coordinated buyer technical requirements with R&D across weaving, pretreatment, color processing, printing and finishing quality.']},
- {company:'Columbia Washing & Apparel Ltd. · M&J Group',role:'Management Trainee, Denim Wet & Dry Process Developments',date:'Dec 2014 – Jul 2015',details:['Followed denim wash processes and prototype development.']},
+  {
+    company: "Harmonic Textile Mills (Pvt.) Ltd.",
+    role: "Business Development Director, Technical & Product Development Lead",
+    date: "Oct 2025 – Present",
+    current: true,
+    details: [
+      "Coordinate buyer technical specifications, quality expectations and sustainability requirements with R&D and manufacturing teams.",
+      "Ensure technical and quality compliance of denim processing.",
+    ],
+  },
+  {
+    company: "SIM Fabrics Ltd. · SIM Group",
+    role: "Senior Manager, Fabric Development & Technical Operations Co-ordination",
+    date: "Aug 2024 – Oct 2025",
+    details: [
+      "Resolved processing and quality issues and provided after-sales technical support.",
+      "Worked with R&D on technical and sustainability solutions.",
+    ],
+  },
+  {
+    company: "Hamid Fabrics Ltd. · Mahin Group",
+    role: "Deputy Manager, Wet Processing & Technical Quality Operations Co-ordination",
+    date: "Mar 2021 – Jan 2024",
+    details: [
+      "Led work with R&D, dyeing, finishing and production teams on fabric construction, process parameters, quality performance and sustainability.",
+      "Resolved pre- and post-sales technical issues involving fabric quality and processing performance.",
+    ],
+  },
+  {
+    company: "Nice Denim Mills Ltd. · SAAD Group",
+    role: "Assistant Manager, Denim Technical Processing & Co-ordination with R&D",
+    date: "Feb 2020 – Jan 2021",
+    details: [
+      "Translated client needs into R&D frameworks and resolved technical production issues.",
+    ],
+  },
+  {
+    company: "Zaber & Zubair Fabrics Ltd. · Noman Group",
+    role: "Jr. Executive, Fabric Process Engineering & Fabric Development",
+    date: "Aug 2015 – Mar 2018",
+    details: [
+      "Drove technical strategy and cross-functional ideation from weaving through finishing.",
+      "Coordinated buyer technical requirements with R&D across weaving, pretreatment, color processing, printing and finishing quality.",
+    ],
+  },
+  {
+    company: "Columbia Washing & Apparel Ltd. · M&J Group",
+    role: "Management Trainee, Denim Wet & Dry Process Developments",
+    date: "Dec 2014 – Jul 2015",
+    details: ["Followed denim wash processes and prototype development."],
+  },
 ];
 export const education = [
- {degree:'MSc, Management of Textile Trade & Technology',university:'Hochschule Niederrhein – University of Applied Sciences',location:'Mönchengladbach, Germany',date:'Mar 2018 – Jan 2020',grade:'2.6 / 4.00 (German grading system, as stated in CV)',work:'Thesis: Significance of Value Addition Process in Textile Products and the Transparency & Traceability in Sustainable Supply Chain, as Marketing Strategy',supervisor:'Prof. Dr. Boris Mahltig'},
- {degree:'BSc, Textile Engineering',university:'Bangladesh University of Textiles (BUTEX)',location:'Dhaka, Bangladesh',date:'Feb 2010 – Dec 2014',grade:'CGPA 3.55 / 4.00',work:'Project: Effect of Different Types of Thickener in Binder on Cotton Fabric Quality During Printing Process.',supervisor:'Prof. Dr. Rasheda Begum Dina',award:'Academic merit scholarship every year.'},
+  {
+    degree: "MSc, Management of Textile Trade & Technology",
+    university: "Hochschule Niederrhein – University of Applied Sciences",
+    location: "Mönchengladbach, Germany",
+    date: "Mar 2018 – Jan 2020",
+    grade: "2.6 / 4.00 (German grading system, as stated in CV)",
+    work: "Thesis: Significance of Value Addition Process in Textile Products and the Transparency & Traceability in Sustainable Supply Chain, as Marketing Strategy",
+    supervisor: "Prof. Dr. Boris Mahltig",
+  },
+  {
+    degree: "BSc, Textile Engineering",
+    university: "Bangladesh University of Textiles (BUTEX)",
+    location: "Dhaka, Bangladesh",
+    date: "Feb 2010 – Dec 2014",
+    grade: "CGPA 3.55 / 4.00",
+    work: "Project: Effect of Different Types of Thickener in Binder on Cotton Fabric Quality During Printing Process.",
+    supervisor: "Prof. Dr. Rasheda Begum Dina",
+    award: "Academic merit scholarship every year.",
+  },
 ];
 export const skills = [
- {title:'Textile processes',items:['Fabric composition engineering','Weaving','Pretreatments','Cold pad batch & Thermosol dyeing','Rotary printing','Stentering & heat setting','Mechanical finishing','Denim washing','Laboratory test methods']},
- {title:'Data & analytical tools',items:['Microsoft Excel & Office','Power BI (basic)','SQL (basic)','ERP systems','Farnsworth-Munsell 100 Hue test (total error score: 16)']},
- {title:'Languages',items:['Bengali — Native','English — PTE Academic 79','German — Limited working proficiency']},
+  {
+    title: "Textile processes",
+    items: [
+      "Fabric composition engineering",
+      "Weaving",
+      "Pretreatments",
+      "Cold pad batch & Thermosol dyeing",
+      "Rotary printing",
+      "Stentering & heat setting",
+      "Mechanical finishing",
+      "Denim washing",
+      "Laboratory test methods",
+    ],
+  },
+  {
+    title: "Data & analytical tools",
+    items: [
+      "Microsoft Excel & Office",
+      "Power BI (basic)",
+      "SQL (basic)",
+      "ERP systems",
+      "Farnsworth-Munsell 100 Hue test (total error score: 16)",
+    ],
+  },
+  {
+    title: "Languages",
+    items: [
+      "Bengali — Native",
+      "English — PTE Academic 79",
+      "German — Limited working proficiency",
+    ],
+  },
 ];
 export const gallery = [
- {file:'paris-textile-fair',title:'Textile fair',caption:'Paris · Industry engagement',position:'center'},
- {file:'hamid-rd-review',title:'Fabric sample review',caption:'Hamid Fabrics · R&D',position:'center'},
- {file:'hamid-rd-showroom',title:'Fabric development session',caption:'Hamid Fabrics · Team collaboration',position:'center'},
- {file:'rwth-aachen',title:'RWTH Aachen University',caption:'Germany · Institute of Textile Technology visit',position:'center 68%'},
- {file:'hamid-office',title:'Technical operations',caption:'Hamid Fabrics · Workplace',position:'center 40%'},
- {file:'professional-work',title:'Professional workspace',caption:'Germany',position:'center 43%'},
- {file:'germany',title:'Life in Germany',caption:'Personal moments',position:'center 60%'},
+  {
+    file: "paris-textile-fair",
+    title: "Textile fair",
+    caption: "Paris · Industry engagement",
+    position: "center",
+  },
+  {
+    file: "hamid-rd-review",
+    title: "Fabric sample review",
+    caption: "Hamid Fabrics · R&D",
+    position: "center",
+  },
+  {
+    file: "hamid-rd-showroom",
+    title: "Fabric development session",
+    caption: "Hamid Fabrics · Team collaboration",
+    position: "center",
+  },
+  {
+    file: "rwth-aachen",
+    title: "RWTH Aachen University",
+    caption: "Germany · Institute of Textile Technology visit",
+    position: "center 68%",
+  },
+  {
+    file: "hamid-office",
+    title: "Technical operations",
+    caption: "Hamid Fabrics · Workplace",
+    position: "center 40%",
+  },
+  {
+    file: "professional-work",
+    title: "Professional workspace",
+    caption: "Germany",
+    position: "center 43%",
+  },
+  {
+    file: "germany",
+    title: "Life in Germany",
+    caption: "Personal moments",
+    position: "center 60%",
+  },
+];
+
+export const ongoingResearch = [
+  {
+    id: "01",
+    title:
+      "Environmental Ageing of Carbon-Fibre-Reinforced Polymer Composites: Effects of Matrix Composition and Fibre Orientation on Tensile Performance",
+    role: "First Author",
+    type: "Empirical Research",
+    status: "Research in Progress",
+  },
+  {
+    id: "02",
+    title:
+      "Perceived Technical Characteristics and Organisational Adoption of Sensor-Enabled Protective Textiles in Bangladesh's Garment Industry: The Mediating Role of Organisational Readiness",
+    role: "First Author",
+    type: "Empirical Research",
+    status: "Research in Progress",
+  },
 ];

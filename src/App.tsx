@@ -359,7 +359,7 @@ function App() {
             </div>
           </div>
         </section>
-        
+
         {/* About Section */}
         <section id="about" className="section">
           <div className="shell grid gap-9 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-16">
@@ -414,7 +414,7 @@ function App() {
             </div>
           </div>
         </section>
-        
+
         {/* Research Section */}
         <section id="research" className="section bg-white">
           <div className="shell">
@@ -461,6 +461,7 @@ function App() {
                 </a>
               </article>
             </div>
+            {/* Publication Record Subsection */}
             <div className="mt-10 rounded-xl border border-ink/10 bg-paper p-5 sm:p-8">
               <div className="flex flex-wrap items-center gap-3">
                 <p className="eyebrow">Publication record · 2026</p>
@@ -486,7 +487,7 @@ function App() {
             </div>
           </div>
         </section>
-        
+
         {/* Projects Section */}
         <section id="projects" className="section">
           <div className="shell">
@@ -685,7 +686,7 @@ function App() {
             </div>
           </div>
         </section>
-        
+
         {/* Gallery Section */}
         <section id="gallery" className="section bg-white">
           <div className="shell">
