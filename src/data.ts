@@ -36,15 +36,15 @@ export const projects = [
 
     images: [
       {
-        src: "images/columbia/image-1.jpeg",
+        src: "images/columbia/image-1.webp",
         alt: "Denim washing process",
       },
       {
-        src: "images/columbia/image-2.jpeg",
+        src: "images/columbia/image-2.webp",
         alt: "Material used in the washing study",
       },
       {
-        src: "images/columbia/image-3.jpeg",
+        src: "images/columbia/image-3.webp",
         alt: "Tonello industrial washing machine",
       },
     ],
@@ -66,15 +66,15 @@ export const projects = [
       "Reviewed cold-pad-batch and Thermosol settings; added a two-layer chloroprene-rubber coating to padder rollers, reduced pad pressure, and introduced an SOP and operator training. Before/after comparison with concurrent controls.",
     images: [
       {
-        src: "images/hamid-fabrics/image-1.jpeg",
+        src: "images/hamid-fabrics/image-1.webp",
         alt: "Denim washing process",
       },
       {
-        src: "images/hamid-fabrics/image-2.jpeg",
+        src: "images/hamid-fabrics/image-2.webp",
         alt: "Material used in the washing study",
       },
       {
-        src: "images/hamid-fabrics/image-3.jpeg",
+        src: "images/hamid-fabrics/image-3.webp",
         alt: "Tonello industrial washing machine",
       },
     ],
@@ -92,11 +92,11 @@ export const projects = [
       "Compared acrylic and polyurethane binders with five thickeners (10 recipes) on 100 m of 120 gsm cotton poplin. Assessed fastness, strength and crease recovery. The full order was delivered without bleeding problems.",
     images: [
       {
-        src: "images/sim-fabrics/image-1.jpeg",
+        src: "images/sim-fabrics/image-1.webp",
         alt: "Denim washing process",
       },
       {
-        src: "images/sim-fabrics/image-2.jpeg",
+        src: "images/sim-fabrics/image-2.webp",
         alt: "Material used in the washing study",
       },
     ],
