@@ -101,25 +101,30 @@ function Icon({
     </svg>
   );
 }
+
 function Heading({
-  num,
   label,
   title,
   description,
 }: {
-  num: string;
   label: string;
   title: string;
   description?: string;
 }) {
   return (
-    <div className="mb-9 sm:mb-12 max-w-3xl">
-      <div className="eyebrow mb-3 flex items-center gap-3">
-        <span className="font-mono text-pine/70">{num}</span>
+    <div className="mb-9 max-w-3xl sm:mb-12">
+      {/* Section Label */}
+      <div className="eyebrow mb-3 flex items-center gap-3 !text-sm sm:!text-base">
         <span className="h-px w-7 bg-pine/40" />
         {label}
       </div>
-      <h2 className="section-title">{title}</h2>
+
+      {/* Section Title */}
+      <h2 className="section-title !text-2xl sm:!text-3xl lg:!text-4xl">
+        {title}
+      </h2>
+
+      {/* Section Description */}
       {description && (
         <p className="mt-4 max-w-2xl leading-relaxed text-muted">
           {description}
@@ -128,6 +133,7 @@ function Heading({
     </div>
   );
 }
+
 function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
@@ -385,7 +391,6 @@ function App() {
             </div>
             <div>
               <Heading
-                num="01"
                 label="About me"
                 title="Where textile science meets real-world engineering."
               />
