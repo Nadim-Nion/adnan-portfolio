@@ -324,6 +324,7 @@ function App() {
                 </a>
               </div>
             </div>
+            {/* Profile Image */}
             <div className="relative mx-auto w-full max-w-[390px] lg:mx-0 lg:justify-self-end">
               <div className="absolute -inset-3 rounded-2xl border border-mint/20" />
               <div className="relative overflow-hidden rounded-xl bg-[#a9a6ad]">
@@ -333,7 +334,7 @@ function App() {
                   width="557"
                   height="836"
                   fetchPriority="high"
-                  className="aspect-[4/4.7] w-full object-cover object-[center_30%]"
+                  className="aspect-[4/4.7] w-full object-cover object-top"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/95 to-transparent px-5 pb-5 pt-16">
                   <p className="font-display text-2xl">Adnan Khan</p>
@@ -426,7 +427,6 @@ function App() {
         <section id="research" className="section bg-white">
           <div className="shell">
             <Heading
-              num="02"
               label="Research interests"
               title="Exploring the next generation of textiles."
               description="Five research directions at the intersection of material functionality, processing, durability and sustainability."
@@ -576,7 +576,6 @@ function App() {
         <section id="projects" className="section">
           <div className="shell">
             <Heading
-              num="03"
               label="Selected projects"
               title="Practical problems. Measurable outcomes."
               description="Industrial comparative studies and academic projects spanning denim washing, dyeing, pigment printing, recycling and functional textiles."
@@ -650,7 +649,6 @@ function App() {
         <section id="experience" className="section bg-white">
           <div className="shell">
             <Heading
-              num="04"
               label="Professional experience"
               title="A career built on technical excellence."
               description="Progression from denim process development to technical and product development leadership in Bangladesh’s textile industry."
@@ -719,7 +717,6 @@ function App() {
         <section id="education" className="section">
           <div className="shell">
             <Heading
-              num="05"
               label="Education & expertise"
               title="Academic foundations. Technical depth."
             />
@@ -775,7 +772,6 @@ function App() {
         <section id="gallery" className="section bg-white">
           <div className="shell">
             <Heading
-              num="06"
               label="Photo gallery"
               title="Moments from the journey."
               description="A collection of photographs from professional engagements, collaborative work and experiences in Germany."
@@ -820,7 +816,7 @@ function App() {
           <div className="shell grid gap-9 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
             <div>
               <p className="mb-4 text-xs font-bold uppercase tracking-[.2em] text-mint">
-                07 / Contact
+                Contact
               </p>
               <h2 className="section-title text-white">
                 Let’s connect and
@@ -879,6 +875,7 @@ function App() {
           </div>
         </section>
       </main>
+      {/* Footer */}
       <footer className="bg-ink text-white/65">
         <div className="shell flex flex-wrap items-center justify-between gap-4 border-t border-white/15 py-6 text-xs">
           <p>© {new Date().getFullYear()} Adnan Khan. All rights reserved.</p>
@@ -890,6 +887,7 @@ function App() {
           </a>
         </div>
       </footer>
+      {/* Photo viewer dialog */}
       <dialog
         ref={dialog}
         aria-label="Photo viewer"
