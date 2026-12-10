@@ -294,3 +294,28 @@ export const ongoingResearch = [
     status: "Research in Progress",
   },
 ];
+
+export const languages = [
+  {
+    name: "Bengali",
+    proficiency: "Native",
+    flag: "bd",
+  },
+  {
+    name: "English",
+    proficiency: "PTE Academic 79",
+    flag: "gb",
+  },
+  {
+    name: "German",
+    proficiency: "Limited working proficiency",
+    flag: "de",
+  },
+];
+
+export const pteScores = [
+  { label: "Speaking", score: 85 },
+  { label: "Listening", score: 75 },
+  { label: "Reading", score: 68 },
+  { label: "Writing", score: 64 },
+];

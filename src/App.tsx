@@ -1,15 +1,17 @@
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
+import { ProjectGallery } from "./components/ProjectGallery";
 import {
   education,
   experience,
   gallery,
+  languages,
   ongoingResearch,
   projects,
+  pteScores,
   research,
   skills,
 } from "./data";
-import { ProjectGallery } from "./components/ProjectGallery";
 const base = import.meta.env.BASE_URL;
 const photo = (name: string) => `${base}images/${name}.webp`;
 const cv = `${base}adnan-khan-cv.pdf`;
@@ -760,17 +762,78 @@ function App() {
               {skills.map((s) => (
                 <article key={s.title} className="panel">
                   <h4 className="mb-4 font-bold">{s.title}</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {s.items.map((i) => (
-                      <span key={i} className="tag">
-                        {i}
-                      </span>
-                    ))}
-                  </div>
-                  {s.title === "Languages" && (
-                    <p className="mt-4 text-xs leading-relaxed text-muted">
-                      PTE: Speaking 85 · Listening 75 · Reading 68 · Writing 64
-                    </p>
+
+                  {s.title === "Languages" ? (
+                    <>
+                      {/* Languages with Country Flags */}
+                      <div className="space-y-4">
+                        {languages.map((language) => (
+                          <div
+                            key={language.name}
+                            className="flex items-center gap-3"
+                          >
+                            <img
+                              src={`https://flagcdn.com/w80/${language.flag}.png`}
+                              alt=""
+                              loading="lazy"
+                              className="h-6 w-9 shrink-0 rounded-sm border border-ink/10 object-cover"
+                            />
+
+                            <div>
+                              <p className="text-sm font-semibold">
+                                {language.name}
+                              </p>
+
+                              <p className="mt-0.5 text-xs text-muted">
+                                {language.proficiency}
+                              </p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* PTE Score Breakdown */}
+                      <div className="mt-5 border-t border-ink/10 pt-4">
+                        {/* Pearson PTE Logo */}
+                        <img
+                          src={`${import.meta.env.BASE_URL}images/pte-logo.webp`}
+                          alt="Pearson PTE Academic"
+                          loading="lazy"
+                          className="mb-3 h-10 w-36 object-cover object-center"
+                        />
+
+                        <p className="mb-3 text-xs font-semibold text-muted">
+                          PTE Academic Score Breakdown
+                        </p>
+
+                        {/* Individual Scores */}
+                        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+                          {pteScores.map(({ label, score }) => (
+                            <div
+                              key={label}
+                              className="rounded-lg border border-ink/10 bg-paper px-2 py-3 text-center"
+                            >
+                              <p className="font-display text-xl font-semibold text-pine">
+                                {score}
+                              </p>
+
+                              <p className="mt-1 text-[11px] text-muted">
+                                {label}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    /* Existing Skills Tags */
+                    <div className="flex flex-wrap gap-2">
+                      {s.items.map((i) => (
+                        <span key={i} className="tag">
+                          {i}
+                        </span>
+                      ))}
+                    </div>
                   )}
                 </article>
               ))}
