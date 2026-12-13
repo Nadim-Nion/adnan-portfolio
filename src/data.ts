@@ -1,3 +1,11 @@
+import mscThesis from "./thesis-projects-pdf/msc-thesis.pdf?url";
+import thesisPoster from "./thesis-projects-pdf/thesis-poster.pdf?url";
+import semesterProject from "./thesis-projects-pdf/semester-project.pdf?url";
+import courseProject from "./thesis-projects-pdf/course-project.pdf?url";
+import industrialReport from "./thesis-projects-pdf/industrial-report.pdf?url";
+
+import { TProject } from "./types";
+
 export const research = [
   {
     icon: "shield",
@@ -25,12 +33,245 @@ export const research = [
     text: "Systematic assessment of physical, mechanical, fastness and durability properties.",
   },
 ];
-export const projects = [
+
+// export const projects: TProject[] = [
+//   {
+//     type: "Industrial",
+//     title: "Stone-free, water-free enzyme wash for denim",
+//     place: "Columbia Washing Plant Ltd. · M&J Group",
+//     scope: "30,000-piece order",
+//     description:
+//       "Compared pumice-stone/cellulase and garnet-based activator (KKT)/cellulase washes using AATCC and ASTM methods. Evaluated fastness, tensile and tear strength, elastic recovery and seam strength.",
+
+//     images: [
+//       {
+//         src: "images/columbia/image-1.webp",
+//         alt: "Denim washing process",
+//       },
+//       {
+//         src: "images/columbia/image-2.webp",
+//         alt: "Material used in the washing study",
+//       },
+//       {
+//         src: "images/columbia/image-3.webp",
+//         alt: "Tonello industrial washing machine",
+//       },
+//     ],
+
+//     metrics: [
+//       ["30% → 10%", "Fabric strength loss"],
+//       ["392 → 433 N", "Warp tensile strength"],
+//       ["85% → 95%", "Elastic recovery"],
+//       ["~68% lower", "Running cost per garment (125–210 to 40–65 BDT)"],
+//     ],
+//   },
+
+//   {
+//     type: "Industrial",
+//     title: "Shade-variation control in cotton-spandex woven fabrics",
+//     place: "Hamid Fabrics Ltd. · Mahin Group",
+//     scope: "861,891 yd · USD 2.0 M order",
+//     description:
+//       "Reviewed cold-pad-batch and Thermosol settings; added a two-layer chloroprene-rubber coating to padder rollers, reduced pad pressure, and introduced an SOP and operator training. Before/after comparison with concurrent controls.",
+//     images: [
+//       {
+//         src: "images/hamid-fabrics/image-1.webp",
+//         alt: "Denim washing process",
+//       },
+//       {
+//         src: "images/hamid-fabrics/image-2.webp",
+//         alt: "Material used in the washing study",
+//       },
+//       {
+//         src: "images/hamid-fabrics/image-3.webp",
+//         alt: "Tonello industrial washing machine",
+//       },
+//     ],
+//     metrics: [
+//       ["1.37% → 0.16%", "Compensation fabric"],
+//       ["1.5 → 1.0 bar", "Pad pressure"],
+//     ],
+//   },
+//   {
+//     type: "Industrial",
+//     title: "Color-bleed control in pigment printing",
+//     place: "SIM Fabrics Ltd. · SIM Group",
+//     scope: "300,000 yd · USD 450,000 order",
+//     description:
+//       "Compared acrylic and polyurethane binders with five thickeners (10 recipes) on 100 m of 120 gsm cotton poplin. Assessed fastness, strength and crease recovery. The full order was delivered without bleeding problems.",
+//     images: [
+//       {
+//         src: "images/sim-fabrics/image-1.webp",
+//         alt: "Denim washing process",
+//       },
+//       {
+//         src: "images/sim-fabrics/image-2.webp",
+//         alt: "Material used in the washing study",
+//       },
+//     ],
+//     metrics: [
+//       ["3–4 → 4–5", "Wet fastness grade"],
+//       ["67% lower", "Paste cost vs alginate"],
+//     ],
+//   },
+//   {
+//     type: "Academic",
+//     title: "Recycling garments and high-performance textiles",
+//     place: "Hochschule Niederrhein",
+//     scope: "MSc semester project · 7-author report",
+//     description:
+//       "Contributed chapters on open- and closed-loop recycling, mechanical and chemical recycling, cotton/polyester separation, lyocell regeneration, Ecoalf and fishing-net recycling (Canadian harbor case). Supervisor: Prof. Dr. Markus Muschkiet.",
+//     metrics: [],
+//   },
+//   {
+//     type: "Academic",
+//     title: "Light-emitting textiles as an alert system in cars",
+//     place: "Hochschule Niederrhein",
+//     scope: "MSc course project · 8-student concept study",
+//     description:
+//       "Responsible for conceptual design and rating materials and processes on technology and cost: warp-knitted polyester, optical fibre, laser light source, nano and fire-retardant finishing. Concept study, not laboratory research. Supervisor: Prof. Dr.-Ing. Wilhelm-Alexander Büsgen.",
+//     metrics: [],
+//   },
+// ];
+
+export type Project = {
+  type: "Academic" | "Industrial";
+  title: string;
+  place: string;
+  scope: string;
+  description: string;
+
+  images?: {
+    src: string;
+    alt: string;
+  }[];
+
+  metrics: [string, string][];
+
+  pdf?: string;
+  poster?: string;
+  pdfLabel?: string;
+};
+
+export const projects: TProject[] = [
+  // ==========================================
+  // 01. Master's Thesis
+  // ==========================================
+
+  {
+    type: "Academic",
+
+    title:
+      "Significance of Value Addition Process in Textile Products and the Transparency & Traceability in Sustainable Supply Chain as Marketing Strategy",
+
+    place: "Hochschule Niederrhein · Germany",
+
+    scope: "Master's Thesis · 103 pages",
+
+    description:
+      "Investigated the role of value addition in textile products and how transparency and traceability in sustainable supply chains can support marketing strategies. Examined product functionality, quality performance and sustainability communication.",
+
+    pdf: mscThesis,
+
+    poster: thesisPoster,
+
+    pdfLabel: "View Thesis PDF",
+
+    metrics: [],
+  },
+
+  // ==========================================
+  // 02. Industrial Research Report
+  // ==========================================
+
   {
     type: "Industrial",
+
+    title:
+      "Experimental Studies on Finishing and Coloration of Cellulosic Textiles",
+
+    place:
+      "Columbia Washing Plant · Hamid Fabrics · SIM Fabrics",
+
+    scope: "Industrial Comparative Studies · 7 pages",
+
+    description:
+      "Three industrial comparative studies investigating the effects of denim washing, pigment printing and dyeing processes on fabric strength, wet performance, durability and production efficiency.",
+
+    pdf: industrialReport,
+
+    poster: industrialReport,
+
+    pdfLabel: "View Industrial Report",
+
+    metrics: [],
+  },
+
+  // ==========================================
+  // 03. Master's Semester Project
+  // ==========================================
+
+  {
+    type: "Academic",
+
+    title:
+      "Recycling Garments and High-Performance Textiles",
+
+    place: "Hochschule Niederrhein · Germany",
+
+    scope: "MSc Semester Project · 7-author report · 104 pages",
+
+    description:
+      "Contributed chapters on open- and closed-loop recycling, mechanical and chemical recycling, cotton/polyester separation, lyocell regeneration, Ecoalf and fishing-net recycling, including a Canadian harbor case study. Supervisor: Prof. Dr. Markus Muschkiet.",
+
+    pdf: semesterProject,
+
+    poster: semesterProject,
+
+    pdfLabel: "View Project Report",
+
+    metrics: [],
+  },
+
+  // ==========================================
+  // 04. Master's Course Project
+  // ==========================================
+
+  {
+    type: "Academic",
+
+    title:
+      "Light-Emitting Textiles as an Alert System in Cars",
+
+    place: "Hochschule Niederrhein · Germany",
+
+    scope: "MSc Course Project · 8-student concept study · 37 pages",
+
+    description:
+      "Responsible for conceptual design and evaluation of materials and manufacturing processes based on technology and cost, including warp-knitted polyester, optical fibre, laser light sources, nano-finishing and fire-retardant finishing. Supervisor: Prof. Dr.-Ing. Wilhelm-Alexander Büsgen.",
+
+    pdf: courseProject,
+
+    poster: courseProject,
+
+    pdfLabel: "View Project Report",
+
+    metrics: [],
+  },
+
+  // ==========================================
+  // 05. Columbia Washing Plant
+  // ==========================================
+
+  {
+    type: "Industrial",
+
     title: "Stone-free, water-free enzyme wash for denim",
+
     place: "Columbia Washing Plant Ltd. · M&J Group",
+
     scope: "30,000-piece order",
+
     description:
       "Compared pumice-stone/cellulase and garnet-based activator (KKT)/cellulase washes using AATCC and ASTM methods. Evaluated fastness, tensile and tear strength, elastic recovery and seam strength.",
 
@@ -53,77 +294,85 @@ export const projects = [
       ["30% → 10%", "Fabric strength loss"],
       ["392 → 433 N", "Warp tensile strength"],
       ["85% → 95%", "Elastic recovery"],
-      ["~68% lower", "Running cost per garment (125–210 to 40–65 BDT)"],
+      [
+        "~68% lower",
+        "Running cost per garment (125–210 to 40–65 BDT)",
+      ],
     ],
   },
 
+  // ==========================================
+  // 06. Hamid Fabrics
+  // ==========================================
+
   {
     type: "Industrial",
-    title: "Shade-variation control in cotton-spandex woven fabrics",
+
+    title:
+      "Shade-variation control in cotton-spandex woven fabrics",
+
     place: "Hamid Fabrics Ltd. · Mahin Group",
+
     scope: "861,891 yd · USD 2.0 M order",
+
     description:
       "Reviewed cold-pad-batch and Thermosol settings; added a two-layer chloroprene-rubber coating to padder rollers, reduced pad pressure, and introduced an SOP and operator training. Before/after comparison with concurrent controls.",
+
     images: [
       {
         src: "images/hamid-fabrics/image-1.webp",
-        alt: "Denim washing process",
+        alt: "Hamid Fabrics shade variation study",
       },
       {
         src: "images/hamid-fabrics/image-2.webp",
-        alt: "Material used in the washing study",
+        alt: "Cotton-spandex fabric dyeing study",
       },
       {
         src: "images/hamid-fabrics/image-3.webp",
-        alt: "Tonello industrial washing machine",
+        alt: "Hamid Fabrics industrial process",
       },
     ],
+
     metrics: [
       ["1.37% → 0.16%", "Compensation fabric"],
       ["1.5 → 1.0 bar", "Pad pressure"],
     ],
   },
+
+  // ==========================================
+  // 07. SIM Fabrics
+  // ==========================================
+
   {
     type: "Industrial",
+
     title: "Color-bleed control in pigment printing",
+
     place: "SIM Fabrics Ltd. · SIM Group",
+
     scope: "300,000 yd · USD 450,000 order",
+
     description:
       "Compared acrylic and polyurethane binders with five thickeners (10 recipes) on 100 m of 120 gsm cotton poplin. Assessed fastness, strength and crease recovery. The full order was delivered without bleeding problems.",
+
     images: [
       {
         src: "images/sim-fabrics/image-1.webp",
-        alt: "Denim washing process",
+        alt: "SIM Fabrics pigment printing study",
       },
       {
         src: "images/sim-fabrics/image-2.webp",
-        alt: "Material used in the washing study",
+        alt: "Color-bleed control study samples",
       },
     ],
+
     metrics: [
       ["3–4 → 4–5", "Wet fastness grade"],
       ["67% lower", "Paste cost vs alginate"],
     ],
   },
-  {
-    type: "Academic",
-    title: "Recycling garments and high-performance textiles",
-    place: "Hochschule Niederrhein",
-    scope: "MSc semester project · 7-author report",
-    description:
-      "Contributed chapters on open- and closed-loop recycling, mechanical and chemical recycling, cotton/polyester separation, lyocell regeneration, Ecoalf and fishing-net recycling (Canadian harbor case). Supervisor: Prof. Dr. Markus Muschkiet.",
-    metrics: [],
-  },
-  {
-    type: "Academic",
-    title: "Light-emitting textiles as an alert system in cars",
-    place: "Hochschule Niederrhein",
-    scope: "MSc course project · 8-student concept study",
-    description:
-      "Responsible for conceptual design and rating materials and processes on technology and cost: warp-knitted polyester, optical fibre, laser light source, nano and fire-retardant finishing. Concept study, not laboratory research. Supervisor: Prof. Dr.-Ing. Wilhelm-Alexander Büsgen.",
-    metrics: [],
-  },
 ];
+
 export const experience = [
   {
     company: "Harmonic Textile Mills (Pvt.) Ltd.",
