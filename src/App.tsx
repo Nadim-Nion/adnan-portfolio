@@ -549,7 +549,7 @@ function App() {
               </div>
             </div>
             {/* Publication Record Subsection */}
-            <div className="mt-10 rounded-xl border border-ink/10 bg-paper p-5 sm:p-8">
+            {/* <div className="mt-10 rounded-xl border border-ink/10 bg-paper p-5 sm:p-8">
               <div className="flex flex-wrap items-center gap-3">
                 <p className="eyebrow">Publication record · 2026</p>
                 <span className="rounded-full bg-[#f4e5b8] px-3 py-1 text-xs font-semibold text-[#654a10]">
@@ -571,7 +571,7 @@ function App() {
                 Book chapter manuscript submitted for publication; acceptance
                 and publication are not claimed.
               </p>
-            </div>
+            </div> */}
           </div>
         </section>
 
