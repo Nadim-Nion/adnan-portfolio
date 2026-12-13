@@ -1,8 +1,8 @@
-import mscThesis from "./thesis-projects-pdf/msc-thesis.pdf?url";
-import thesisPoster from "./thesis-projects-pdf/thesis-poster.pdf?url";
-import semesterProject from "./thesis-projects-pdf/semester-project.pdf?url";
 import courseProject from "./thesis-projects-pdf/course-project.pdf?url";
 import industrialReport from "./thesis-projects-pdf/industrial-report.pdf?url";
+import mscThesis from "./thesis-projects-pdf/msc-thesis.pdf?url";
+import semesterProject from "./thesis-projects-pdf/semester-project.pdf?url";
+import thesisPoster from "./thesis-projects-pdf/thesis-poster.pdf?url";
 
 import { TProject } from "./types";
 
@@ -190,8 +190,7 @@ export const projects: TProject[] = [
     title:
       "Experimental Studies on Finishing and Coloration of Cellulosic Textiles",
 
-    place:
-      "Columbia Washing Plant · Hamid Fabrics · SIM Fabrics",
+    place: "Columbia Washing Plant · Hamid Fabrics · SIM Fabrics",
 
     scope: "Industrial Comparative Studies · 7 pages",
 
@@ -214,8 +213,7 @@ export const projects: TProject[] = [
   {
     type: "Academic",
 
-    title:
-      "Recycling Garments and High-Performance Textiles",
+    title: "Recycling Garments and High-Performance Textiles",
 
     place: "Hochschule Niederrhein · Germany",
 
@@ -240,8 +238,7 @@ export const projects: TProject[] = [
   {
     type: "Academic",
 
-    title:
-      "Light-Emitting Textiles as an Alert System in Cars",
+    title: "Light-Emitting Textiles as an Alert System in Cars",
 
     place: "Hochschule Niederrhein · Germany",
 
@@ -294,10 +291,7 @@ export const projects: TProject[] = [
       ["30% → 10%", "Fabric strength loss"],
       ["392 → 433 N", "Warp tensile strength"],
       ["85% → 95%", "Elastic recovery"],
-      [
-        "~68% lower",
-        "Running cost per garment (125–210 to 40–65 BDT)",
-      ],
+      ["~68% lower", "Running cost per garment (125–210 to 40–65 BDT)"],
     ],
   },
 
@@ -308,8 +302,7 @@ export const projects: TProject[] = [
   {
     type: "Industrial",
 
-    title:
-      "Shade-variation control in cotton-spandex woven fabrics",
+    title: "Shade-variation control in cotton-spandex woven fabrics",
 
     place: "Hamid Fabrics Ltd. · Mahin Group",
 

@@ -12,6 +12,8 @@ import {
   research,
   skills,
 } from "./data";
+import PDFViewer from "./PDFViewer";
+
 const base = import.meta.env.BASE_URL;
 const photo = (name: string) => `${base}images/${name}.webp`;
 const cv = `${base}adnan-khan-cv.pdf`;
@@ -234,7 +236,93 @@ function Header() {
 }
 
 function App() {
-  const [filter, setFilter] = useState("All");
+  // const [filter, setFilter] = useState("All");
+
+  // ==========================================
+  // Project Filter State
+  // ==========================================
+
+  type ProjectFilter = "All" | "Academic" | "Industrial";
+
+  const [filter, setFilter] = useState<ProjectFilter>("All");
+
+  // ==========================================
+  // See More / See Less State
+  // ==========================================
+
+  const [showAllProjects, setShowAllProjects] = useState(false);
+
+  const INITIAL_PROJECT_COUNT = 4;
+
+  // ==========================================
+  // PDF Viewer State
+  // ==========================================
+
+  const [pdfViewer, setPdfViewer] = useState<{
+    file: string;
+    title: string;
+    mode: "pdf" | "poster";
+  } | null>(null);
+
+  // ==========================================
+  // Project Filter Buttons
+  // ==========================================
+
+  const projectFilters: {
+    label: string;
+    value: ProjectFilter;
+  }[] = [
+    {
+      label: "All",
+      value: "All",
+    },
+    {
+      label: "Academic Thesis/Projects",
+      value: "Academic",
+    },
+    {
+      label: "Industrial Projects",
+      value: "Industrial",
+    },
+  ];
+
+  // ==========================================
+  // Filter Projects
+  // ==========================================
+
+  const filteredProjects = projects.filter(
+    (project) => filter === "All" || project.type === filter,
+  );
+
+  // ==========================================
+  // Visible Projects
+  // ==========================================
+
+  const visibleProjects =
+    filter === "All" && !showAllProjects
+      ? filteredProjects.slice(0, INITIAL_PROJECT_COUNT)
+      : filteredProjects;
+
+  // ==========================================
+  // Open PDF Viewer
+  // ==========================================
+
+  const openPDF = (file: string, title: string, mode: "pdf" | "poster") => {
+    setPdfViewer({
+      file,
+      title,
+      mode,
+    });
+  };
+
+  // ==========================================
+  // Close PDF Viewer
+  // ==========================================
+
+  const closePDF = () => {
+    setPdfViewer(null);
+  };
+
   const [selected, setSelected] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const lastTrigger = useRef<HTMLButtonElement | null>(null);
@@ -259,6 +347,7 @@ function App() {
     setSelected((i) =>
       i === null ? null : (i + d + gallery.length) % gallery.length,
     );
+
   return (
     <>
       <a
@@ -580,81 +669,270 @@ function App() {
           <div className="shell">
             <Heading
               label="Selected projects"
-              title="Practical problems. Measurable outcomes."
-              description="Industrial comparative studies and academic projects spanning denim washing, dyeing, pigment printing, recycling and functional textiles."
+              title="Academic research and industrial projects."
+              description="Master’s thesis, academic projects and industrial comparative studies exploring sustainable textiles, material innovation, recycling, denim washing, dyeing and pigment printing."
             />
+
+            {/* ========================================
+        Project Filter Buttons
+    ======================================== */}
+
             <div
               className="mb-7 flex flex-wrap gap-2"
+              role="group"
               aria-label="Filter projects"
             >
-              {["All", "Industrial", "Academic"].map((f) => (
+              {projectFilters.map((f) => (
                 <button
-                  key={f}
+                  key={f.value}
                   type="button"
-                  onClick={() => setFilter(f)}
-                  aria-pressed={filter === f}
-                  className={`rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors ${filter === f ? "border-ink bg-ink text-white" : "border-ink/15 bg-white hover:bg-mint"}`}
+                  onClick={() => {
+                    setFilter(f.value);
+                    setShowAllProjects(false);
+                  }}
+                  aria-pressed={filter === f.value}
+                  className={`rounded-full border px-4 py-2.5 text-xs font-semibold transition-all duration-200 sm:text-sm ${
+                    filter === f.value
+                      ? "border-ink bg-ink text-white"
+                      : "border-ink/15 bg-white text-ink hover:border-pine hover:bg-mint"
+                  }`}
                 >
-                  {f}{" "}
-                  <span className="ml-1 opacity-70">
-                    {f === "All"
+                  {f.label}
+
+                  <span className="ml-1.5 opacity-70">
+                    {f.value === "All"
                       ? projects.length
-                      : projects.filter((p) => p.type === f).length}
+                      : projects.filter((p) => p.type === f.value).length}
                   </span>
                 </button>
               ))}
             </div>
-            <div className="grid gap-4 lg:grid-cols-2">
-              {projects
-                .filter((p) => filter === "All" || p.type === filter)
-                .map((p) => (
-                  <article key={p.title} className="panel flex flex-col">
-                    <div className="mb-4 flex flex-wrap items-center gap-2">
-                      <span className="tag !bg-mint">{p.type}</span>
-                      <span className="text-xs font-medium text-muted">
-                        {p.scope}
-                      </span>
+
+            {/* ========================================
+        Project Cards
+    ======================================== */}
+
+            <div id="project-grid" className="grid gap-4 lg:grid-cols-2">
+              {visibleProjects.map((p) => (
+                <article
+                  key={p.title}
+                  className="panel flex flex-col transition-all duration-300 hover:shadow-md"
+                >
+                  {/* Project Type and Scope */}
+
+                  <div className="mb-4 flex flex-wrap items-center gap-2">
+                    <span className="tag !bg-mint">{p.type}</span>
+
+                    <span className="text-xs font-medium text-muted">
+                      {p.scope}
+                    </span>
+                  </div>
+
+                  {/* Project Title */}
+
+                  <h3 className="font-display text-xl leading-tight sm:text-2xl">
+                    {p.title}
+                  </h3>
+
+                  {/* Institution / Company */}
+
+                  <p className="mt-2 text-sm font-semibold text-pine">
+                    {p.place}
+                  </p>
+
+                  {/* Project Description */}
+
+                  <p
+                    className={`mt-4 text-sm leading-relaxed text-muted ${
+                      p.images?.length ? "" : "flex-1"
+                    }`}
+                  >
+                    {p.description}
+                  </p>
+
+                  {/* ====================================
+              Existing Project Image Gallery
+          ==================================== */}
+
+                  {p.images && p.images.length > 0 && (
+                    <ProjectGallery images={p.images} />
+                  )}
+
+                  {/* ====================================
+              Existing Project Metrics
+          ==================================== */}
+
+                  {p.metrics.length > 0 && (
+                    <div className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-ink/10 bg-ink/10 xs:grid-cols-2">
+                      {p.metrics.map(([value, label]) => (
+                        <div key={label} className="bg-paper p-4">
+                          <p className="font-display text-xl font-medium text-pine sm:text-2xl">
+                            {value}
+                          </p>
+
+                          <p className="mt-1 text-xs leading-relaxed text-muted">
+                            {label}
+                          </p>
+                        </div>
+                      ))}
                     </div>
-                    <h3 className="font-display text-2xl leading-tight">
-                      {p.title}
-                    </h3>
-                    <p className="mt-2 text-sm font-semibold text-pine">
-                      {p.place}
-                    </p>
-                    <p
-                      className={`mt-4 text-sm leading-relaxed text-muted ${
-                        p.images?.length ? "" : "flex-1"
+                  )}
+
+                  {/* ====================================
+              PDF and Poster Action Buttons
+          ==================================== */}
+
+                  {(p.pdf || p.poster) && (
+                    <div className="mt-auto pt-6">
+                      <div className="flex flex-col gap-3 border-t border-ink/10 pt-5 sm:flex-row sm:flex-wrap">
+                        {/* View PDF Button */}
+
+                        {p.pdf && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (p.pdf) {
+                                openPDF(p.pdf, p.title, "pdf");
+                              }
+                            }}
+                            className="group inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-pine"
+                          >
+                            {/* Document Icon */}
+
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="18"
+                              height="18"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.8"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+
+                              <path d="M14 2v6h6" />
+
+                              <path d="M8 13h8" />
+
+                              <path d="M8 17h6" />
+                            </svg>
+
+                            {p.pdfLabel || "View PDF"}
+                          </button>
+                        )}
+
+                        {/* View Poster Button */}
+
+                        {p.poster && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (p.poster) {
+                                openPDF(p.poster, p.title, "poster");
+                              }
+                            }}
+                            className="group inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 bg-white px-5 py-3 text-sm font-semibold text-ink transition-all duration-200 hover:border-pine hover:bg-mint hover:text-pine"
+                          >
+                            {/* Poster Icon */}
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="18"
+                              height="18"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.8"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <rect x="3" y="3" width="18" height="18" rx="2" />
+
+                              <circle cx="8.5" cy="8.5" r="1.5" />
+
+                              <path d="m21 15-5-5L5 21" />
+                            </svg>
+                            View Poster
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+
+            {/* ========================================
+        See More / See Less Button
+        Only visible in the All tab
+    ======================================== */}
+
+            {filter === "All" &&
+              filteredProjects.length > INITIAL_PROJECT_COUNT && (
+                <div className="mt-8 flex flex-col items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    aria-expanded={showAllProjects}
+                    aria-controls="project-grid"
+                    onClick={() => {
+                      setShowAllProjects((prev) => !prev);
+                    }}
+                    className="group inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 bg-white px-7 py-3 text-sm font-semibold text-ink transition-all duration-200 hover:border-ink hover:bg-ink hover:text-white"
+                  >
+                    {showAllProjects ? "See Less" : "See More"}
+
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className={`transition-transform duration-300 ${
+                        showAllProjects ? "rotate-180" : ""
                       }`}
                     >
-                      {p.description}
-                    </p>
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
 
-                    {/* Project Image Gallery */}
-                    {p.images && p.images.length > 0 && (
-                      <ProjectGallery images={p.images} />
-                    )}
-                    {p.metrics.length > 0 && (
-                      <div className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-ink/10 bg-ink/10 xs:grid-cols-2">
-                        {p.metrics.map(([value, label]) => (
-                          <div key={label} className="bg-paper p-4">
-                            <p className="font-display text-xl font-medium text-pine sm:text-2xl">
-                              {value}
-                            </p>
-                            <p className="mt-1 text-xs leading-relaxed text-muted">
-                              {label}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </article>
-                ))}
-            </div>
-            <p className="mt-5 text-xs leading-relaxed text-muted">
-              Industrial results are reported in the supplied CV and are
-              specific to the orders and conditions studied.
-            </p>
+                  <p aria-live="polite" className="text-xs text-muted">
+                    Showing {visibleProjects.length} of{" "}
+                    {filteredProjects.length} projects
+                  </p>
+                </div>
+              )}
+
+            {/* Industrial Results Note */}
+
+            {filter !== "Academic" && (
+              <p className="mt-5 text-xs leading-relaxed text-muted">
+                Industrial results are specific to the production orders,
+                materials and operating conditions studied.
+              </p>
+            )}
           </div>
+
+          {/* ========================================
+      PDF and Poster Modal
+  ======================================== */}
+
+          {pdfViewer && (
+            <PDFViewer
+              key={`${pdfViewer.file}-${pdfViewer.mode}`}
+              file={pdfViewer.file}
+              title={pdfViewer.title}
+              mode={pdfViewer.mode}
+              onClose={closePDF}
+            />
+          )}
         </section>
 
         {/* Experience Section */}
