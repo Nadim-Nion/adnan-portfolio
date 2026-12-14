@@ -6,7 +6,7 @@ import thesisPoster from "./thesis-projects-pdf/thesis-poster.pdf?url";
 
 import { TProject } from "./types";
 
-export const research = [
+/* export const research = [
   {
     icon: "shield",
     title: "Protective textiles",
@@ -31,6 +31,44 @@ export const research = [
     icon: "flask",
     title: "Testing & performance evaluation",
     text: "Systematic assessment of physical, mechanical, fastness and durability properties.",
+  },
+]; */
+
+export const research = [
+  {
+    icon: "shield",
+    title: "Protective & High-Performance Textiles",
+    text: "Development and evaluation of advanced textile materials offering protection against thermal, chemical and mechanical hazards while maintaining durability, comfort and functionality.",
+  },
+  {
+    icon: "activity",
+    title: "Smart, Wearable & Sensor-Integrated Textiles",
+    text: "Integration of conductive materials, flexible sensors and electronic components into textile structures for wearable monitoring, sensing and intelligent clothing applications.",
+  },
+  {
+    icon: "layers",
+    title: "Carbon Fibre-Reinforced Composites & Advanced Textile Materials",
+    text: "Investigation of fibre–matrix interactions, structural reinforcement and mechanical performance of lightweight carbon fibre composites and advanced textile materials.",
+  },
+  {
+    icon: "layers",
+    title: "Geotextiles & Functional Technical Textiles",
+    text: "Development and performance assessment of engineered textile structures for filtration, drainage, reinforcement, separation and environmental protection applications.",
+  },
+  {
+    icon: "flask",
+    title: "Advanced Chemical & Mechanical Textile Finishing",
+    text: "Exploration of chemical treatments, mechanical finishing and surface modification techniques to enhance textile functionality, durability and performance.",
+  },
+  {
+    icon: "recycle",
+    title: "Sustainable, Recycled & Regenerated Fibres (Cellulosic & Synthetic)",
+    text: "Investigation of fibre recycling, regeneration and sustainable processing of cellulosic and synthetic materials to improve resource efficiency and support textile circularity.",
+  },
+  {
+    icon: "flask",
+    title: "Testing & Performance Evaluation",
+    text: "Systematic evaluation of physical, mechanical, thermal and functional textile properties using standardised testing methods to assess quality, reliability and long-term durability.",
   },
 ];
 
