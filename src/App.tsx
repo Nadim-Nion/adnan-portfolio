@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { ProjectGallery } from "./components/ProjectGallery";
@@ -245,6 +246,7 @@ function App() {
   type ProjectFilter = "All" | "Academic" | "Industrial";
 
   const [filter, setFilter] = useState<ProjectFilter>("All");
+  const [showMore, setShowMore] = useState(false);
 
   // ==========================================
   // See More / See Less State
@@ -681,7 +683,6 @@ function App() {
                     Third Author
                   </span>
                 </div>
-
                 <p className="mt-3 max-w-4xl text-sm leading-relaxed text-muted sm:text-base">
                   As the third author, I contributed to Sections 5 and 7 of this
                   book chapter, focusing on the integration of silk
@@ -689,158 +690,180 @@ function App() {
                   applications, manufacturing scalability, and process quality
                   management.
                 </p>
+                {/* Show More / Show Less Button */}
+                <button
+                  type="button"
+                  onClick={() => setShowMore((prev) => !prev)}
+                  aria-expanded={showMore}
+                  aria-controls="research-contributions"
+                  className="mt-5 inline-flex items-center gap-2 rounded-full
+    border border-ink/15 px-5 py-2.5 text-sm font-semibold
+    text-ink transition-all duration-300 hover:bg-ink
+    hover:text-white"
+                >
+                  {showMore ? "Show Less" : "Show More"}
 
-                {/* Research Contribution Cards */}
-                <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
-                  {/* Section 5 */}
-                  <article className="rounded-xl border border-ink/10 bg-white/60 p-5 transition-all duration-300 hover:border-ink/20 hover:shadow-sm sm:p-6">
-                    <p className="eyebrow">Section 5</p>
+                  <ChevronDown
+                    size={18}
+                    className={`transition-transform duration-300 ${
+                      showMore ? "rotate-180" : "rotate-0"
+                    }`}
+                  />
+                </button>
+                {/* Expandable Content Starts */}
+                <div id="research-contributions" hidden={!showMore}>
+                  {/* Research Contribution Cards */}
+                  <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
+                    {/* Section 5 */}
+                    <article className="rounded-xl border border-ink/10 bg-white/60 p-5 transition-all duration-300 hover:border-ink/20 hover:shadow-sm sm:p-6">
+                      <p className="eyebrow">Section 5</p>
 
-                    <h5 className="mt-3 font-display text-xl leading-tight text-ink sm:text-2xl">
-                      Bringing Sensors into Textiles
-                    </h5>
+                      <h5 className="mt-3 font-display text-xl leading-tight text-ink sm:text-2xl">
+                        Bringing Sensors into Textiles
+                      </h5>
 
-                    <p className="mt-3 text-sm leading-relaxed text-muted">
-                      Explores the practical integration of silk-based sensing
-                      materials into textile structures and functional wearable
-                      systems.
-                    </p>
+                      <p className="mt-3 text-sm leading-relaxed text-muted">
+                        Explores the practical integration of silk-based sensing
+                        materials into textile structures and functional
+                        wearable systems.
+                      </p>
 
-                    <div className="mt-6 space-y-5">
-                      {/* Subsection 5.1 */}
-                      <div className="border-l-2 border-ink/15 pl-4">
-                        <h6 className="text-sm font-semibold text-ink sm:text-base">
-                          5.1 Conductive Silk Yarns
-                        </h6>
+                      <div className="mt-6 space-y-5">
+                        {/* Subsection 5.1 */}
+                        <div className="border-l-2 border-ink/15 pl-4">
+                          <h6 className="text-sm font-semibold text-ink sm:text-base">
+                            5.1 Conductive Silk Yarns
+                          </h6>
 
-                        <p className="mt-2 text-sm leading-relaxed text-muted">
-                          Reviews the development of electrically conductive
-                          silk yarns using conductive polymers such as PEDOT:PSS
-                          and silver nanowires for electronic textile
-                          applications.
-                        </p>
+                          <p className="mt-2 text-sm leading-relaxed text-muted">
+                            Reviews the development of electrically conductive
+                            silk yarns using conductive polymers such as
+                            PEDOT:PSS and silver nanowires for electronic
+                            textile applications.
+                          </p>
+                        </div>
+
+                        {/* Subsection 5.2 */}
+                        <div className="border-l-2 border-ink/15 pl-4">
+                          <h6 className="text-sm font-semibold text-ink sm:text-base">
+                            5.2 Washing and Wear
+                          </h6>
+
+                          <p className="mt-2 text-sm leading-relaxed text-muted">
+                            Examines the effects of repeated washing, dry
+                            cleaning, mechanical wear, and aging on electrical
+                            conductivity, durability, and long-term sensor
+                            performance.
+                          </p>
+                        </div>
+
+                        {/* Subsection 5.3 */}
+                        <div className="border-l-2 border-ink/15 pl-4">
+                          <h6 className="text-sm font-semibold text-ink sm:text-base">
+                            5.3 Garment-Level Demonstrations
+                          </h6>
+
+                          <p className="mt-2 text-sm leading-relaxed text-muted">
+                            Reviews wearable textile prototypes, including smart
+                            gloves, smart masks, heating fabrics, and motion
+                            monitoring systems incorporating silk-based sensing
+                            technologies.
+                          </p>
+                        </div>
                       </div>
+                    </article>
 
-                      {/* Subsection 5.2 */}
-                      <div className="border-l-2 border-ink/15 pl-4">
-                        <h6 className="text-sm font-semibold text-ink sm:text-base">
-                          5.2 Washing and Wear
-                        </h6>
+                    {/* Section 7 */}
+                    <article className="rounded-xl border border-ink/10 bg-white/60 p-5 transition-all duration-300 hover:border-ink/20 hover:shadow-sm sm:p-6">
+                      <p className="eyebrow">Section 7</p>
 
-                        <p className="mt-2 text-sm leading-relaxed text-muted">
-                          Examines the effects of repeated washing, dry
-                          cleaning, mechanical wear, and aging on electrical
-                          conductivity, durability, and long-term sensor
-                          performance.
-                        </p>
+                      <h5 className="mt-3 font-display text-xl leading-tight text-ink sm:text-2xl">
+                        From Laboratory to Production Line
+                      </h5>
+
+                      <p className="mt-3 text-sm leading-relaxed text-muted">
+                        Examines the manufacturing challenges and potential
+                        strategies for transitioning silk-based sensor
+                        technologies from laboratory research to industrial
+                        production.
+                      </p>
+
+                      <div className="mt-6 space-y-5">
+                        {/* Subsection 7.1 */}
+                        <div className="border-l-2 border-ink/15 pl-4">
+                          <h6 className="text-sm font-semibold text-ink sm:text-base">
+                            7.1 Process Windows and Variability
+                          </h6>
+
+                          <p className="mt-2 text-sm leading-relaxed text-muted">
+                            Examines critical processing parameters, including
+                            degumming conditions, fibroin solution stability,
+                            dye-bath acidity, and their influence on material
+                            quality and manufacturing consistency.
+                          </p>
+                        </div>
+
+                        {/* Subsection 7.2 */}
+                        <div className="border-l-2 border-ink/15 pl-4">
+                          <h6 className="text-sm font-semibold text-ink sm:text-base">
+                            7.2 Scalable Routes
+                          </h6>
+
+                          <p className="mt-2 text-sm leading-relaxed text-muted">
+                            Evaluates the scalability of yarn dyeing, dip
+                            coating, and continuous wet spinning while
+                            identifying existing limitations in production
+                            throughput and industrial implementation.
+                          </p>
+                        </div>
+
+                        {/* Subsection 7.3 */}
+                        <div className="border-l-2 border-ink/15 pl-4">
+                          <h6 className="text-sm font-semibold text-ink sm:text-base">
+                            7.3 A DMAIC Outline for a Silk Sensor Yarn Line
+                          </h6>
+
+                          <p className="mt-2 text-sm leading-relaxed text-muted">
+                            Outlines a proposed Lean Six Sigma framework using
+                            Define, Measure, Analyze, Improve, and Control
+                            (DMAIC) to manage conductivity, resistance drift,
+                            wash durability, and mechanical strength in sensor
+                            yarn manufacturing.
+                          </p>
+                        </div>
                       </div>
-
-                      {/* Subsection 5.3 */}
-                      <div className="border-l-2 border-ink/15 pl-4">
-                        <h6 className="text-sm font-semibold text-ink sm:text-base">
-                          5.3 Garment-Level Demonstrations
-                        </h6>
-
-                        <p className="mt-2 text-sm leading-relaxed text-muted">
-                          Reviews wearable textile prototypes, including smart
-                          gloves, smart masks, heating fabrics, and motion
-                          monitoring systems incorporating silk-based sensing
-                          technologies.
-                        </p>
-                      </div>
-                    </div>
-                  </article>
-
-                  {/* Section 7 */}
-                  <article className="rounded-xl border border-ink/10 bg-white/60 p-5 transition-all duration-300 hover:border-ink/20 hover:shadow-sm sm:p-6">
-                    <p className="eyebrow">Section 7</p>
-
-                    <h5 className="mt-3 font-display text-xl leading-tight text-ink sm:text-2xl">
-                      From Laboratory to Production Line
-                    </h5>
-
-                    <p className="mt-3 text-sm leading-relaxed text-muted">
-                      Examines the manufacturing challenges and potential
-                      strategies for transitioning silk-based sensor
-                      technologies from laboratory research to industrial
-                      production.
-                    </p>
-
-                    <div className="mt-6 space-y-5">
-                      {/* Subsection 7.1 */}
-                      <div className="border-l-2 border-ink/15 pl-4">
-                        <h6 className="text-sm font-semibold text-ink sm:text-base">
-                          7.1 Process Windows and Variability
-                        </h6>
-
-                        <p className="mt-2 text-sm leading-relaxed text-muted">
-                          Examines critical processing parameters, including
-                          degumming conditions, fibroin solution stability,
-                          dye-bath acidity, and their influence on material
-                          quality and manufacturing consistency.
-                        </p>
-                      </div>
-
-                      {/* Subsection 7.2 */}
-                      <div className="border-l-2 border-ink/15 pl-4">
-                        <h6 className="text-sm font-semibold text-ink sm:text-base">
-                          7.2 Scalable Routes
-                        </h6>
-
-                        <p className="mt-2 text-sm leading-relaxed text-muted">
-                          Evaluates the scalability of yarn dyeing, dip coating,
-                          and continuous wet spinning while identifying existing
-                          limitations in production throughput and industrial
-                          implementation.
-                        </p>
-                      </div>
-
-                      {/* Subsection 7.3 */}
-                      <div className="border-l-2 border-ink/15 pl-4">
-                        <h6 className="text-sm font-semibold text-ink sm:text-base">
-                          7.3 A DMAIC Outline for a Silk Sensor Yarn Line
-                        </h6>
-
-                        <p className="mt-2 text-sm leading-relaxed text-muted">
-                          Outlines a proposed Lean Six Sigma framework using
-                          Define, Measure, Analyze, Improve, and Control (DMAIC)
-                          to manage conductivity, resistance drift, wash
-                          durability, and mechanical strength in sensor yarn
-                          manufacturing.
-                        </p>
-                      </div>
-                    </div>
-                  </article>
-                </div>
-
-                {/* Research Keywords */}
-                <div className="mt-6">
-                  <h5 className="mb-3 text-sm font-semibold text-ink">
-                    Research Keywords
-                  </h5>
-
-                  <div className="flex flex-wrap gap-2">
-                    {[
-                      "Silk Fibroin",
-                      "Smart Textiles",
-                      "Wearable Electronics",
-                      "Conductive Yarns",
-                      "Nanomaterials",
-                      "Textile Sensors",
-                      "Industrial Scalability",
-                      "Lean Six Sigma",
-                      "DMAIC",
-                      "Quality Control",
-                    ].map((keyword) => (
-                      <span
-                        key={keyword}
-                        className="rounded-full border border-ink/10 bg-white/60 px-3 py-1.5 text-xs font-medium text-ink"
-                      >
-                        {keyword}
-                      </span>
-                    ))}
+                    </article>
                   </div>
-                </div>
+
+                  {/* Research Keywords */}
+                  <div className="mt-6">
+                    <h5 className="mb-3 text-sm font-semibold text-ink">
+                      Research Keywords
+                    </h5>
+
+                    <div className="flex flex-wrap gap-2">
+                      {[
+                        "Silk Fibroin",
+                        "Smart Textiles",
+                        "Wearable Electronics",
+                        "Conductive Yarns",
+                        "Nanomaterials",
+                        "Textile Sensors",
+                        "Industrial Scalability",
+                        "Lean Six Sigma",
+                        "DMAIC",
+                        "Quality Control",
+                      ].map((keyword) => (
+                        <span
+                          key={keyword}
+                          className="rounded-full border border-ink/10 bg-white/60 px-3 py-1.5 text-xs font-medium text-ink"
+                        >
+                          {keyword}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div> {/* Expandable Content Ends */}
               </div>
 
               {/* Publication Disclaimer */}
@@ -853,7 +876,7 @@ function App() {
                 </p>
               </div>
             </div>
-            
+
             {/* Old Publication Record Subsection */}
             {/* <div className="mt-10 rounded-xl border border-ink/10 bg-paper p-5 sm:p-8">
               <div className="flex flex-wrap items-center gap-3">
@@ -1062,8 +1085,7 @@ function App() {
                 </article>
               ))}
             </div>
-            {/*  See More / See Less Button
-        Only visible in the All tab */}
+            {/*  See More / See Less Button Only visible in the All tab */}
             {filter === "All" &&
               filteredProjects.length > INITIAL_PROJECT_COUNT && (
                 <div className="mt-8 flex flex-col items-center justify-center gap-3">

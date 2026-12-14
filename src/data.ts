@@ -340,6 +340,7 @@ export const projects: TProject[] = [
     type: "Industrial",
 
     title: "Color-bleed control in pigment printing",
+    // title: "Curing machine",
 
     place: "SIM Fabrics Ltd. · SIM Group",
 
