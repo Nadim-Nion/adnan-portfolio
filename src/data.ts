@@ -275,15 +275,17 @@ export const projects: TProject[] = [
     images: [
       {
         src: "images/columbia/image-1.webp",
-        alt: "Denim washing process",
+        // alt: "Denim washing process",
+        alt: "Tonello Industrial Wash Machine",
       },
       {
         src: "images/columbia/image-2.webp",
-        alt: "Material used in the washing study",
+        // alt: "Material used in the washing study",
+        alt: "Cellulase Activator (KKT Powder)",
       },
       {
         src: "images/columbia/image-3.webp",
-        alt: "Tonello industrial washing machine",
+        alt: "Stone Washing",
       },
     ],
 
@@ -314,15 +316,18 @@ export const projects: TProject[] = [
     images: [
       {
         src: "images/hamid-fabrics/image-1.webp",
-        alt: "Hamid Fabrics shade variation study",
+        // alt: "Hamid Fabrics shade variation study",
+        alt: "Coated Padder For Dyeing Uniformity",
       },
       {
         src: "images/hamid-fabrics/image-2.webp",
-        alt: "Cotton-spandex fabric dyeing study",
+        // alt: "Cotton-spandex fabric dyeing study",
+        alt: "C.P.B. Dyeing Machine",
       },
       {
         src: "images/hamid-fabrics/image-3.webp",
-        alt: "Hamid Fabrics industrial process",
+        // alt: "Hamid Fabrics industrial process",
+        alt: "Thermosol Dyeing Machine",
       },
     ],
 
@@ -352,11 +357,13 @@ export const projects: TProject[] = [
     images: [
       {
         src: "images/sim-fabrics/image-1.webp",
-        alt: "SIM Fabrics pigment printing study",
+        // alt: "SIM Fabrics pigment printing study",
+        alt: "Rotary Printing Machine",
       },
       {
         src: "images/sim-fabrics/image-2.webp",
-        alt: "Color-bleed control study samples",
+        // alt: "Color-bleed control study samples",
+        alt: "Curing Machine",
       },
     ],
 
