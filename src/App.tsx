@@ -14,6 +14,7 @@ import {
   skills,
 } from "./data";
 import PDFViewer from "./PDFViewer";
+import EducationPdf from "./components/EducationPdf";
 
 const base = import.meta.env.BASE_URL;
 const photo = (name: string) => `${base}images/${name}.webp`;
@@ -863,7 +864,8 @@ function App() {
                       ))}
                     </div>
                   </div>
-                </div> {/* Expandable Content Ends */}
+                </div>{" "}
+                {/* Expandable Content Ends */}
               </div>
 
               {/* Publication Disclaimer */}
@@ -1222,25 +1224,55 @@ function App() {
               label="Education & expertise"
               title="Academic foundations. Technical depth."
             />
+            {/* Education Cards */}
             <div className="grid gap-4 md:grid-cols-2">
               {education.map((e) => (
-                <article key={e.degree} className="panel">
-                  <p className="eyebrow">{e.date}</p>
-                  <h3 className="mt-4 font-display text-2xl">{e.degree}</h3>
-                  <p className="mt-3 font-semibold text-pine">{e.university}</p>
-                  <p className="mt-1 text-sm text-muted">{e.location}</p>
-                  <div className="my-5 h-px bg-ink/10" />
-                  <p className="text-sm font-semibold">{e.grade}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
-                    {e.work}
-                  </p>
-                  <p className="mt-3 text-sm text-muted">
-                    Supervisor: {e.supervisor}
-                  </p>
-                  {e.award && (
-                    <p className="mt-3 text-sm font-semibold text-pine">
-                      {e.award}
+                <article key={e.degree} className="panel flex h-full flex-col">
+                  {/* Academic Information */}
+                  <div className="flex-1">
+                    {/* Academic Duration */}
+                    <p className="eyebrow">{e.date}</p>
+
+                    {/* Degree */}
+                    <h3 className="mt-4 font-display text-2xl">{e.degree}</h3>
+
+                    {/* University */}
+                    <p className="mt-3 font-semibold text-pine">
+                      {e.university}
                     </p>
+
+                    {/* Location */}
+                    <p className="mt-1 text-sm text-muted">{e.location}</p>
+
+                    {/* Divider */}
+                    <div className="my-5 h-px bg-ink/10" />
+
+                    {/* Academic Result */}
+                    <p className="text-sm font-semibold">{e.grade}</p>
+
+                    {/* Thesis / Project Title */}
+                    <p className="mt-3 text-base font-semibold leading-relaxed text-muted">
+                      {e.work}
+                    </p>
+
+                    {/* Supervisor */}
+                    <p className="mt-3 text-sm text-muted">
+                      Supervisor: {e.supervisor}
+                    </p>
+
+                    {/* Academic Award */}
+                    {e.award && (
+                      <p className="mt-3 text-sm font-semibold text-pine">
+                        {e.award}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Academic Document Actions */}
+                  {e.pdf && (
+                    <div className="mt-6 border-t border-ink/10">
+                      <EducationPdf title={e.degree} pdf={e.pdf} />
+                    </div>
                   )}
                 </article>
               ))}

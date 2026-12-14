@@ -3,6 +3,7 @@ import industrialReport from "./thesis-projects-pdf/industrial-report.pdf?url";
 import mscThesis from "./thesis-projects-pdf/msc-thesis.pdf?url";
 import semesterProject from "./thesis-projects-pdf/semester-project.pdf?url";
 import thesisPoster from "./thesis-projects-pdf/thesis-poster.pdf?url";
+import bscProject from "./thesis-projects-pdf/bsc-project.pdf?url";
 
 import { TProject } from "./types";
 
@@ -465,7 +466,7 @@ export const experience = [
     details: ["Followed denim wash processes and prototype development."],
   },
 ];
-export const education = [
+/* export const education = [
   {
     degree: "MSc, Management of Textile Trade & Technology",
     university: "Hochschule Niederrhein – University of Applied Sciences",
@@ -484,6 +485,54 @@ export const education = [
     work: "Project: Effect of Different Types of Thickener in Binder on Cotton Fabric Quality During Printing Process.",
     supervisor: "Prof. Dr. Rasheda Begum Dina",
     award: "Academic merit scholarship every year.",
+  },
+]; */
+export const education = [
+  // ==========================================
+  // 01. Master's Degree
+  // ==========================================
+  {
+    degree: "MSc, Management of Textile Trade & Technology",
+
+    university:
+      "Hochschule Niederrhein – University of Applied Sciences",
+
+    location: "Mönchengladbach, Germany",
+
+    date: "Mar 2018 – Jan 2020",
+
+    grade: "2.6 / 4.00 (German grading system, as stated in CV)",
+
+    work:
+      "Thesis: Significance of Value Addition Process in Textile Products and the Transparency & Traceability in Sustainable Supply Chain, as Marketing Strategy",
+
+    supervisor: "Prof. Dr. Boris Mahltig",
+
+    pdf: mscThesis,
+  },
+
+  // ==========================================
+  // 02. Bachelor's Degree
+  // ==========================================
+  {
+    degree: "BSc, Textile Engineering",
+
+    university: "Bangladesh University of Textiles (BUTEX)",
+
+    location: "Dhaka, Bangladesh",
+
+    date: "Feb 2010 – Dec 2014",
+
+    grade: "CGPA 3.55 / 4.00",
+
+    work:
+      "Project: Effect of Different Types of Thickener in Binder on Cotton Fabric Quality During Printing Process.",
+
+    supervisor: "Prof. Dr. Rasheda Begum Dina",
+
+    award: "Academic merit scholarship every year.",
+
+    pdf: bscProject,
   },
 ];
 export const skills = [
