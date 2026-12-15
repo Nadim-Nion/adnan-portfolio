@@ -572,45 +572,82 @@ export const skills = [
 export const gallery = [
   {
     file: "paris-textile-fair",
-    title: "Textile fair",
-    caption: "Paris · Industry engagement",
-    position: "center",
-  },
-  {
-    file: "hamid-rd-review",
-    title: "Fabric sample review",
-    caption: "Hamid Fabrics · R&D",
-    position: "center",
-  },
-  {
-    file: "hamid-rd-showroom",
-    title: "Fabric development session",
-    caption: "Hamid Fabrics · Team collaboration",
+    title: "Textile Fair",
+    caption: "Paris Textile Fair",
     position: "center",
   },
   {
     file: "rwth-aachen",
     title: "RWTH Aachen University",
-    caption: "Germany · Institute of Textile Technology visit",
+    caption: "RWTH Aachen",
     position: "center 68%",
   },
   {
     file: "hamid-office",
-    title: "Technical operations",
-    caption: "Hamid Fabrics · Workplace",
+    title: "Technical Operations",
+    caption: "Hamid Office",
     position: "center 40%",
   },
   {
     file: "professional-work",
-    title: "Academic workspace",
-    caption: "Germany",
+    title: "Academic Workspace",
+    caption: "Professional Work",
     position: "center 43%",
   },
   {
     file: "germany",
     title: "Life in Germany",
-    caption: "Personal moments",
+    caption: "Germany",
     position: "center 60%",
+  },
+  {
+    file: "have-fun-at-winterberg-germany",
+    title: "Winterberg, Germany",
+    caption: "Have Fun at Winterberg, Germany",
+    position: "center",
+  },
+  {
+    file: "eiffle-tower-tour-after-texfair",
+    title: "Eiffel Tower",
+    caption: "Eiffel Tower Tour After Texfair",
+    position: "center",
+  },
+  {
+    file: "eco-tourism-in-germany",
+    title: "Eco Tourism",
+    caption: "Eco Tourism in Germany",
+    position: "center",
+  },
+  {
+    file: "visit-a-scirnce-tower-paris",
+    title: "Science Tower",
+    caption: "Visit a Science Tower, Paris",
+    position: "center",
+  },
+  {
+    file: "in-front-of-center-of-new-industries-and-technologies-at-la-défense-paris",
+    title: "La Défense, Paris",
+    caption:
+      "In Front of Center of New Industries and Technologies at La Défense, Paris",
+    position: "center",
+  },
+  {
+    file: "visit-at-IKEA-1-home-textiles-using-recycled-materials",
+    title: "IKEA Visit",
+    caption: "Visit at IKEA 1 — Home Textiles Using Recycled Materials",
+    position: "center",
+  },
+  {
+    file: "visit-at-IKEA-2-home-textiles-using-recycled-materials",
+    title: "IKEA Visit",
+    caption: "Visit at IKEA 2 — Home Textiles Using Recycled Materials",
+    position: "center",
+  },
+  {
+    file: "city-of-science-&-industry-paris",
+    title: "City of Science & Industry",
+    caption: "City of Science & Industry, Paris",
+    position: "center",
   },
 ];
 export const ongoingResearch = [
