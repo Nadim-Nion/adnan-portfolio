@@ -7,34 +7,6 @@ import bscProject from "./thesis-projects-pdf/bsc-project.pdf?url";
 
 import { TProject } from "./types";
 
-/* export const research = [
-  {
-    icon: "shield",
-    title: "Protective textiles",
-    text: "Material development and performance against thermal, chemical and mechanical hazards, including durability after laundering, ageing and use.",
-  },
-  {
-    icon: "activity",
-    title: "Smart & sensor-integrated textiles",
-    text: "Functional materials, sensing integration and reliability of textile-based monitoring and alert applications.",
-  },
-  {
-    icon: "layers",
-    title: "Cellulosic textile finishing",
-    text: "Effects of chemical and mechanical treatments on strength, dimensional stability and wet performance.",
-  },
-  {
-    icon: "recycle",
-    title: "Recycled & regenerated cellulose",
-    text: "Wet processing, material modification and functionalization for advanced textile applications.",
-  },
-  {
-    icon: "flask",
-    title: "Testing & performance evaluation",
-    text: "Systematic assessment of physical, mechanical, fastness and durability properties.",
-  },
-]; */
-
 export const research = [
   {
     icon: "shield",
@@ -72,106 +44,6 @@ export const research = [
     text: "Systematic evaluation of physical, mechanical, thermal and functional textile properties using standardised testing methods to assess quality, reliability and long-term durability.",
   },
 ];
-
-// export const projects: TProject[] = [
-//   {
-//     type: "Industrial",
-//     title: "Stone-free, water-free enzyme wash for denim",
-//     place: "Columbia Washing Plant Ltd. · M&J Group",
-//     scope: "30,000-piece order",
-//     description:
-//       "Compared pumice-stone/cellulase and garnet-based activator (KKT)/cellulase washes using AATCC and ASTM methods. Evaluated fastness, tensile and tear strength, elastic recovery and seam strength.",
-
-//     images: [
-//       {
-//         src: "images/columbia/image-1.webp",
-//         alt: "Denim washing process",
-//       },
-//       {
-//         src: "images/columbia/image-2.webp",
-//         alt: "Material used in the washing study",
-//       },
-//       {
-//         src: "images/columbia/image-3.webp",
-//         alt: "Tonello industrial washing machine",
-//       },
-//     ],
-
-//     metrics: [
-//       ["30% → 10%", "Fabric strength loss"],
-//       ["392 → 433 N", "Warp tensile strength"],
-//       ["85% → 95%", "Elastic recovery"],
-//       ["~68% lower", "Running cost per garment (125–210 to 40–65 BDT)"],
-//     ],
-//   },
-
-//   {
-//     type: "Industrial",
-//     title: "Shade-variation control in cotton-spandex woven fabrics",
-//     place: "Hamid Fabrics Ltd. · Mahin Group",
-//     scope: "861,891 yd · USD 2.0 M order",
-//     description:
-//       "Reviewed cold-pad-batch and Thermosol settings; added a two-layer chloroprene-rubber coating to padder rollers, reduced pad pressure, and introduced an SOP and operator training. Before/after comparison with concurrent controls.",
-//     images: [
-//       {
-//         src: "images/hamid-fabrics/image-1.webp",
-//         alt: "Denim washing process",
-//       },
-//       {
-//         src: "images/hamid-fabrics/image-2.webp",
-//         alt: "Material used in the washing study",
-//       },
-//       {
-//         src: "images/hamid-fabrics/image-3.webp",
-//         alt: "Tonello industrial washing machine",
-//       },
-//     ],
-//     metrics: [
-//       ["1.37% → 0.16%", "Compensation fabric"],
-//       ["1.5 → 1.0 bar", "Pad pressure"],
-//     ],
-//   },
-//   {
-//     type: "Industrial",
-//     title: "Color-bleed control in pigment printing",
-//     place: "SIM Fabrics Ltd. · SIM Group",
-//     scope: "300,000 yd · USD 450,000 order",
-//     description:
-//       "Compared acrylic and polyurethane binders with five thickeners (10 recipes) on 100 m of 120 gsm cotton poplin. Assessed fastness, strength and crease recovery. The full order was delivered without bleeding problems.",
-//     images: [
-//       {
-//         src: "images/sim-fabrics/image-1.webp",
-//         alt: "Denim washing process",
-//       },
-//       {
-//         src: "images/sim-fabrics/image-2.webp",
-//         alt: "Material used in the washing study",
-//       },
-//     ],
-//     metrics: [
-//       ["3–4 → 4–5", "Wet fastness grade"],
-//       ["67% lower", "Paste cost vs alginate"],
-//     ],
-//   },
-//   {
-//     type: "Academic",
-//     title: "Recycling garments and high-performance textiles",
-//     place: "Hochschule Niederrhein",
-//     scope: "MSc semester project · 7-author report",
-//     description:
-//       "Contributed chapters on open- and closed-loop recycling, mechanical and chemical recycling, cotton/polyester separation, lyocell regeneration, Ecoalf and fishing-net recycling (Canadian harbor case). Supervisor: Prof. Dr. Markus Muschkiet.",
-//     metrics: [],
-//   },
-//   {
-//     type: "Academic",
-//     title: "Light-emitting textiles as an alert system in cars",
-//     place: "Hochschule Niederrhein",
-//     scope: "MSc course project · 8-student concept study",
-//     description:
-//       "Responsible for conceptual design and rating materials and processes on technology and cost: warp-knitted polyester, optical fibre, laser light source, nano and fire-retardant finishing. Concept study, not laboratory research. Supervisor: Prof. Dr.-Ing. Wilhelm-Alexander Büsgen.",
-//     metrics: [],
-//   },
-// ];
 
 export type Project = {
   type: "Academic" | "Industrial";
@@ -466,27 +338,6 @@ export const experience = [
     details: ["Followed denim wash processes and prototype development."],
   },
 ];
-/* export const education = [
-  {
-    degree: "MSc, Management of Textile Trade & Technology",
-    university: "Hochschule Niederrhein – University of Applied Sciences",
-    location: "Mönchengladbach, Germany",
-    date: "Mar 2018 – Jan 2020",
-    grade: "2.6 / 4.00 (German grading system, as stated in CV)",
-    work: "Thesis: Significance of Value Addition Process in Textile Products and the Transparency & Traceability in Sustainable Supply Chain, as Marketing Strategy",
-    supervisor: "Prof. Dr. Boris Mahltig",
-  },
-  {
-    degree: "BSc, Textile Engineering",
-    university: "Bangladesh University of Textiles (BUTEX)",
-    location: "Dhaka, Bangladesh",
-    date: "Feb 2010 – Dec 2014",
-    grade: "CGPA 3.55 / 4.00",
-    work: "Project: Effect of Different Types of Thickener in Binder on Cotton Fabric Quality During Printing Process.",
-    supervisor: "Prof. Dr. Rasheda Begum Dina",
-    award: "Academic merit scholarship every year.",
-  },
-]; */
 export const education = [
   // ==========================================
   // 01. Master's Degree

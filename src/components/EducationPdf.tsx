@@ -32,7 +32,7 @@ export default function EducationPdf({ title, pdf }: Props) {
         View Poster
       </button>
       {mode && (
-        <Reader
+        <EducationReader
           key={pdf}
           title={title}
           pdf={pdf}
@@ -44,7 +44,7 @@ export default function EducationPdf({ title, pdf }: Props) {
   );
 }
 
-function Reader({
+export function EducationReader({
   title,
   pdf,
   poster,

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import EducationPdf from "./components/EducationPdf";
 import { ProjectGallery } from "./components/ProjectGallery";
+// import ProjectPdfModal from "./components/ProjectPdfModal";
 import {
   education,
   experience,
@@ -14,7 +15,7 @@ import {
   research,
   skills,
 } from "./data";
-import PDFViewer from "./PDFViewer";
+import { ProjectPdfModal } from "./components/ProjectPdfModal";
 
 const base = import.meta.env.BASE_URL;
 const photo = (name: string) => `${base}images/${name}.webp`;
@@ -1004,83 +1005,52 @@ function App() {
                       ))}
                     </div>
                   )}
-                  {/*  PDF and Poster Action Buttons */}
-                  {(p.pdf || p.poster) && (
+                  {/* PDF and Poster Action Buttons */}
+                  {p.pdf && (
                     <div className="mt-auto pt-6">
                       <div className="flex flex-col gap-3 border-t border-ink/10 pt-5 sm:flex-row sm:flex-wrap">
-                        {/* View PDF Button */}
+                        {/* View PDF */}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (p.pdf) {
+                              openPDF(p.pdf, p.title, "pdf");
+                            }
+                          }}
+                          className="inline-flex items-center justify-center gap-2
+          rounded-lg bg-pine px-5 py-3 text-sm font-semibold
+          text-white transition-all duration-300 hover:opacity-90"
+                        >
+                          View PDF
+                        </button>
 
-                        {p.pdf && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              if (p.pdf) {
-                                openPDF(p.pdf, p.title, "pdf");
-                              }
-                            }}
-                            className="group inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-pine"
-                          >
-                            {/* Document Icon */}
+                        {/* View Poster — First Page */}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (p.pdf) {
+                              openPDF(p.pdf, p.title, "poster");
+                            }
+                          }}
+                          className="inline-flex items-center justify-center gap-2
+          rounded-lg border border-pine/20 px-5 py-3 text-sm
+          font-semibold text-pine transition-all duration-300
+          hover:bg-pine hover:text-white"
+                        >
+                          View Poster
+                        </button>
 
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="18"
-                              height="18"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1.8"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
-
-                              <path d="M14 2v6h6" />
-
-                              <path d="M8 13h8" />
-
-                              <path d="M8 17h6" />
-                            </svg>
-
-                            {p.pdfLabel || "View PDF"}
-                          </button>
-                        )}
-
-                        {/* View Poster Button */}
-
-                        {p.poster && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              if (p.poster) {
-                                openPDF(p.poster, p.title, "poster");
-                              }
-                            }}
-                            className="group inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 bg-white px-5 py-3 text-sm font-semibold text-ink transition-all duration-200 hover:border-pine hover:bg-mint hover:text-pine"
-                          >
-                            {/* Poster Icon */}
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="18"
-                              height="18"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1.8"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              aria-hidden="true"
-                            >
-                              <rect x="3" y="3" width="18" height="18" rx="2" />
-
-                              <circle cx="8.5" cy="8.5" r="1.5" />
-
-                              <path d="m21 15-5-5L5 21" />
-                            </svg>
-                            View Poster
-                          </button>
-                        )}
+                        {/* Download PDF */}
+                        <a
+                          href={p.pdf}
+                          download
+                          className="inline-flex items-center justify-center gap-2
+          rounded-lg border border-ink/15 px-5 py-3 text-sm
+          font-semibold text-ink transition-all duration-300
+          hover:bg-ink hover:text-white"
+                        >
+                          Download PDF
+                        </a>
                       </div>
                     </div>
                   )}
@@ -1137,9 +1107,10 @@ function App() {
               </p>
             )}
           </div>
-          {/*  PDF and Poster Modal */}
+
+          {/* PDF and Poster Modal */}
           {pdfViewer && (
-            <PDFViewer
+            <ProjectPdfModal
               key={`${pdfViewer.file}-${pdfViewer.mode}`}
               file={pdfViewer.file}
               title={pdfViewer.title}
