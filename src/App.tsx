@@ -1,6 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
+import EducationPdf from "./components/EducationPdf";
 import { ProjectGallery } from "./components/ProjectGallery";
 import {
   education,
@@ -14,7 +15,6 @@ import {
   skills,
 } from "./data";
 import PDFViewer from "./PDFViewer";
-import EducationPdf from "./components/EducationPdf";
 
 const base = import.meta.env.BASE_URL;
 const photo = (name: string) => `${base}images/${name}.webp`;
@@ -1193,10 +1193,18 @@ function App() {
                   loading="lazy"
                   className="aspect-[5/4] w-full rounded-lg object-cover"
                 />
-                <h3 className="mt-5 font-display text-2xl">Buyer exposure</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  Core buyers referenced in the CV include:
+
+                {/* Title */}
+                <h3 className="mt-5 font-display text-2xl leading-tight">
+                  Buyer exposure at R&D, Technical discussion
+                </h3>
+
+                {/* Subtitle */}
+                <p className="mt-3 text-sm font-semibold leading-relaxed text-pine">
+                  Bridging Product Innovation & Buyer Requirements
                 </p>
+
+                {/* Buyer List */}
                 <div className="mt-4 flex flex-wrap gap-2">
                   {[
                     "KIABI",
@@ -1206,9 +1214,9 @@ function App() {
                     "Next",
                     "Best Seller",
                     "Lidl",
-                  ].map((b) => (
-                    <span key={b} className="tag !bg-white">
-                      {b}
+                  ].map((buyer) => (
+                    <span key={buyer} className="tag !bg-white">
+                      {buyer}
                     </span>
                   ))}
                 </div>
