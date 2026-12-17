@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import EducationPdf from "./components/EducationPdf";
 import { ProjectGallery } from "./components/ProjectGallery";
 // import ProjectPdfModal from "./components/ProjectPdfModal";
+import { ProjectPdfModal } from "./components/ProjectPdfModal";
 import {
   education,
   experience,
@@ -15,7 +16,7 @@ import {
   research,
   skills,
 } from "./data";
-import { ProjectPdfModal } from "./components/ProjectPdfModal";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 
 const base = import.meta.env.BASE_URL;
 const photo = (name: string) => `${base}images/${name}.webp`;
@@ -29,6 +30,7 @@ const links = [
   ["Education", "education"],
   ["Gallery", "gallery"],
 ];
+
 function Icon({
   name,
   className = "w-5 h-5",
@@ -242,6 +244,20 @@ function App() {
   // const [filter, setFilter] = useState("All");
 
   // ==========================================
+  // Gallery Slider States (For Mobile View)
+  // ==========================================
+
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
+
+  const SLIDE_INTERVAL = 4000;
+  const SWIPE_THRESHOLD = 50;
+
+  // ==========================================
   // Project Filter State
   // ==========================================
 
@@ -351,6 +367,87 @@ function App() {
     setSelected((i) =>
       i === null ? null : (i + d + gallery.length) % gallery.length,
     );
+
+  // Gallery Slider States
+  // Detect mobile screen
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 767.98px)");
+
+    const handleScreenChange = () => {
+      setIsMobile(mediaQuery.matches);
+    };
+
+    handleScreenChange();
+
+    mediaQuery.addEventListener("change", handleScreenChange);
+
+    return () => {
+      mediaQuery.removeEventListener("change", handleScreenChange);
+    };
+  }, []);
+
+  // Automatic image slider
+  useEffect(() => {
+    if (!isMobile || isPaused || selected != null || gallery.length <= 1) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % gallery.length);
+    }, SLIDE_INTERVAL);
+
+    return () => window.clearInterval(timer);
+  }, [isMobile, isPaused, selected, currentSlide]);
+
+  // Previous slide
+  const handlePrevSlide = () => {
+    setIsPaused(true);
+
+    setCurrentSlide((prev) => (prev - 1 + gallery.length) % gallery.length);
+  };
+
+  // Next slide
+  const handleNextSlide = () => {
+    setIsPaused(true);
+
+    setCurrentSlide((prev) => (prev + 1) % gallery.length);
+  };
+
+  // Navigate to specific slide
+  const handleGoToSlide = (index: number) => {
+    setIsPaused(true);
+    setCurrentSlide(index);
+  };
+
+  // Handle touch start
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+  };
+
+  // Handle touch end
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current === null || touchStartY.current === null) {
+      return;
+    }
+
+    const differenceX = touchStartX.current - e.changedTouches[0].clientX;
+    const differenceY = touchStartY.current - e.changedTouches[0].clientY;
+
+    if (
+      Math.abs(differenceX) > SWIPE_THRESHOLD &&
+      Math.abs(differenceX) > Math.abs(differenceY)
+    ) {
+      if (differenceX > 0) {
+        handleNextSlide();
+      } else {
+        handlePrevSlide();
+      }
+    }
+
+    touchStartX.current = null;
+    touchStartY.current = null;
+  };
 
   return (
     <>
@@ -1343,7 +1440,7 @@ function App() {
         </section>
 
         {/* Gallery Section */}
-        <section id="gallery" className="section bg-white">
+        {/* <section id="gallery" className="section bg-white">
           <div className="shell">
             <Heading
               label="Photo gallery"
@@ -1373,6 +1470,202 @@ function App() {
                     <p className="font-semibold">{g.title}</p>
                     <p className="mt-1 text-xs text-white/80">{g.caption}</p>
                   </div>
+                  <span className="absolute right-3 top-3 rounded-md bg-black/40 p-2 text-white">
+                    <Icon name="expand" className="h-4 w-4" />
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section> */}
+        {/* Gallery Section */}
+        <section id="gallery" className="section bg-white">
+          <div className="shell">
+            <Heading
+              label="Photo gallery"
+              title="Moments from the journey."
+              description="A collection of photographs from professional engagements, collaborative work and experiences in Germany."
+            />
+
+            {/* Mobile Gallery Slider — XS & SM */}
+            {gallery.length > 0 && (
+              <div
+                className="md:hidden"
+                role="region"
+                aria-roledescription="carousel"
+                aria-label="Photo gallery"
+              >
+                {/* Slider Container */}
+                <div
+                  className="relative overflow-hidden rounded-xl bg-ink touch-pan-y"
+                  onTouchStart={handleTouchStart}
+                  onTouchEnd={handleTouchEnd}
+                  onTouchCancel={() => {
+                    touchStartX.current = null;
+                    touchStartY.current = null;
+                  }}
+                >
+                  {/* Animated Slide Track */}
+                  <div
+                    className="flex transition-transform duration-500 ease-in-out motion-reduce:transition-none"
+                    style={{
+                      transform: `translate3d(-${currentSlide * 100}%, 0, 0)`,
+                    }}
+                  >
+                    {gallery.map((g, i) => (
+                      <div
+                        key={g.file}
+                        className="w-full shrink-0"
+                        aria-hidden={currentSlide !== i}
+                      >
+                        {/* Gallery Image */}
+                        <button
+                          type="button"
+                          tabIndex={currentSlide === i ? 0 : -1}
+                          onClick={(e) => {
+                            lastTrigger.current = e.currentTarget;
+                            setSelected(i);
+                          }}
+                          className="group relative block w-full overflow-hidden text-left"
+                          aria-label={`View photograph: ${g.title}`}
+                        >
+                          <img
+                            src={photo(g.file)}
+                            alt={g.title}
+                            loading={i === 0 ? "eager" : "lazy"}
+                            draggable={false}
+                            style={{ objectPosition: g.position }}
+                            className="aspect-[4/3] w-full select-none object-cover"
+                          />
+
+                          {/* Image Title & Caption */}
+                          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-4 pb-5 pt-16 text-white">
+                            <p className="font-semibold">{g.title}</p>
+
+                            <p className="mt-1 text-xs leading-relaxed text-white/80">
+                              {g.caption}
+                            </p>
+                          </div>
+
+                          {/* Expand Image Icon */}
+                          <span className="absolute right-3 top-3 rounded-lg bg-black/40 p-2 text-white backdrop-blur-sm">
+                            <Icon name="expand" className="h-4 w-4" />
+                          </span>
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Image Counter */}
+                  <div className="pointer-events-none absolute left-3 top-3 rounded-lg bg-black/40 px-3 py-1.5 text-xs font-medium tabular-nums text-white backdrop-blur-sm">
+                    {String(currentSlide + 1).padStart(2, "0")}
+                    <span className="mx-1 text-white/60">/</span>
+                    {String(gallery.length).padStart(2, "0")}
+                  </div>
+
+                  {/* Navigation Arrows */}
+                  {gallery.length > 1 && (
+                    <>
+                      {/* Previous Button */}
+                      <button
+                        type="button"
+                        onClick={handlePrevSlide}
+                        aria-label="Previous photograph"
+                        className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/35 text-white backdrop-blur-sm transition-all duration-300 hover:bg-black/60 active:scale-90"
+                      >
+                        <ChevronLeft className="h-5 w-5" strokeWidth={2} />
+                      </button>
+
+                      {/* Next Button */}
+                      <button
+                        type="button"
+                        onClick={handleNextSlide}
+                        aria-label="Next photograph"
+                        className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/35 text-white backdrop-blur-sm transition-all duration-300 hover:bg-black/60 active:scale-90"
+                      >
+                        <ChevronRight className="h-5 w-5" strokeWidth={2} />
+                      </button>
+                    </>
+                  )}
+                </div>
+
+                {/* Slider Controls */}
+                {gallery.length > 1 && (
+                  <div className="mt-4 flex items-center justify-center gap-3">
+                    {/* Pagination Dots */}
+                    <div
+                      className="flex flex-wrap items-center justify-center"
+                      aria-label="Gallery pagination"
+                    >
+                      {gallery.map((g, i) => (
+                        <button
+                          key={g.file}
+                          type="button"
+                          onClick={() => handleGoToSlide(i)}
+                          aria-label={`Go to photograph ${i + 1}`}
+                          aria-current={currentSlide === i ? "true" : undefined}
+                          className="flex h-7 min-w-6 items-center justify-center px-1"
+                        >
+                          <span
+                            className={`block h-2 rounded-full transition-all duration-300 ease-in-out ${
+                              currentSlide === i
+                                ? "w-7 bg-ink"
+                                : "w-2 bg-ink/20 hover:bg-ink/50"
+                            }`}
+                          />
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* Autoplay Control */}
+                    <button
+                      type="button"
+                      onClick={() => setIsPaused((prev) => !prev)}
+                      aria-label={
+                        isPaused ? "Play slideshow" : "Pause slideshow"
+                      }
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink/15 text-ink transition-colors duration-300 hover:bg-ink hover:text-white"
+                    >
+                      {isPaused ? (
+                        <Play className="h-4 w-4" />
+                      ) : (
+                        <Pause className="h-4 w-4" />
+                      )}
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Tablet & Desktop Gallery Grid — MD, LG, XL */}
+            <div className="hidden gap-4 md:grid md:grid-cols-2 lg:grid-cols-3">
+              {gallery.map((g, i) => (
+                <button
+                  key={g.file}
+                  type="button"
+                  onClick={(e) => {
+                    lastTrigger.current = e.currentTarget;
+                    setSelected(i);
+                  }}
+                  className="group relative overflow-hidden rounded-xl bg-ink text-left"
+                  aria-label={`View photograph: ${g.title}`}
+                >
+                  <img
+                    src={photo(g.file)}
+                    alt={g.title}
+                    loading="lazy"
+                    style={{ objectPosition: g.position }}
+                    className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+
+                  {/* Image Title & Caption */}
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-4 pb-4 pt-12 text-white">
+                    <p className="font-semibold">{g.title}</p>
+
+                    <p className="mt-1 text-xs text-white/80">{g.caption}</p>
+                  </div>
+
+                  {/* Expand Image Icon */}
                   <span className="absolute right-3 top-3 rounded-md bg-black/40 p-2 text-white">
                     <Icon name="expand" className="h-4 w-4" />
                   </span>
