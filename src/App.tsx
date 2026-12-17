@@ -526,7 +526,7 @@ function App() {
                   alt="Professional portrait of Adnan Khan"
                   width="557"
                   height="836"
-                  fetchPriority="high"
+                  // fetchPriority="high"
                   className="aspect-[4/4.7] w-full object-cover object-top"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/95 to-transparent px-5 pb-5 pt-16">
