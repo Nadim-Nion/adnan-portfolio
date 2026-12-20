@@ -2,6 +2,10 @@
 
 A responsive single-page portfolio built with React 18, TypeScript, Tailwind CSS 3 and Vite 5. All professional content is adapted from the supplied CV. Images are supplied photographs, optimized to WebP. No third-party image or font requests are required.
 
+## Project Rescource
+* New Live URL: https://adnan-khan-portfolio-0a778f.netlify.app/
+* Old Live URL: https://adnan-khan-portfolio-c23b5d.netlify.app/
+
 ## Run locally
 
 Install Node.js 20 or 22 LTS (or a compatible newer LTS). Extract the ZIP, open the `adnan-portfolio` folder in VS Code, and run:
